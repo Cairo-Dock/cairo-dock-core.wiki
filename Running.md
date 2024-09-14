@@ -32,7 +32,7 @@ Alternatively, if using a custom session, start Cairo-Dock manually, right click
 
 ## 3. Setup with systemd
 
-This works only for recent Cairo-Dock versions (3.5.99 or above). As an alternative to the above, if your distribution uses [systemd](https://systemd.io/), you can set up Cairo-Dock to automatically start with any graphical login. Run the following from a terminal:
+This works only for recent Cairo-Dock versions (3.5.99 or above) and requires the DBus plugin to be enabled. As an alternative to the above, if your distribution uses [systemd](https://systemd.io/), you can set up Cairo-Dock to automatically start with any graphical login. Run the following from a terminal:
 ```
 systemctl --user enable cairo-dock.service
 ```
