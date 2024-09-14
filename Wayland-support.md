@@ -1,0 +1,58 @@
+# Wayland support
+
+The beta version of Cairo-Dock (3.5.99) includes support for running on Wayland, under compositors that support the [layer shell](https://github.com/swaywm/wlr-protocols/blob/master/unstable/wlr-layer-shell-unstable-v1.xml) protocol. It has been tested with recent versions of [Wayfire](https://wayfire.org/), [labwc](https://labwc.github.io/), [KWin / KDE Plasma](https://invent.kde.org/plasma/kwin), [Cosmic](https://github.com/pop-os/cosmic-comp), [sway](https://swaywm.org/) and [Hyprland](https://hyprland.org/). Note that GNOME Shell / Mutter, including the default Ubuntu desktop, is unfortunately not supported.
+
+
+## Requirements
+
+Compilation: see the [guide](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Compiling-from-source). Note that all optional dependencies are required. When configuring, the CMake summary should include the following:
+```
+--  * With EGL support    : yes (1.5)
+--  * With Wayland support: yes (1.22.0)
+--  * With Wayland taskbar: yes
+--  * With Wayfire IPC    : yes
+--  * With gtk-layer-shell: yes
+```
+
+To be usable, the following protocols need to be supported by the compositor:
+ - [layer-shell](https://github.com/swaywm/wlr-protocols/blob/master/unstable/wlr-layer-shell-unstable-v1.xml): this is required for positioning the dock on the screen (recommended at least version 4 to allow the dock to receive keyboard events).
+ - one of the following protocols to provide taskbar functionality: [wlr-foreign-toplevel-management](https://github.com/swaywm/wlr-protocols/blob/master/unstable/wlr-foreign-toplevel-management-unstable-v1.xml), [plasma-window-management](https://invent.kde.org/libraries/plasma-wayland-protocols/-/blob/master/src/protocols/plasma-window-management.xml) or [cosmic-toplevel-management](https://github.com/pop-os/cosmic-protocols/tree/main/unstable)
+
+Optionally, if using Wayfire, [this plugin](https://github.com/dkondor/wayfire-scale-ipc) provides the "present windows" feature (when an icon with a group of windows is clicked).
+
+## Main features working
+ - Dock positioning along a screen edge and keeping above / below and reserving space with the layer-shell protocol.
+ - Proper positioning of subdocks, menus and dialogs.
+ - Hardware acceleration with EGL.
+ - Taskbar.
+ - Hiding and recalling docks hidden or kept below.
+ - Wayfire-specific features: custom protocol for recalling the dock, [scale](https://github.com/dkondor/wayfire-scale-ipc) for "present windows", toggle menu feature.
+ - KWin-specific features: basic support for workspaces, detecting if windows overlap the dock
+
+## Known issues and limitations
+ - It is not possible to set global keyboard shortcuts for actions.
+ - Subdocks disappear when an app is activated (this is a limitation of using xdg-popups; seems not the be an issue on KWin).
+ - "Keep the dock below" option is buggy on KWin (at least version 5.24). See [here](https://bugs.kde.org/show_bug.cgi?id=480795) for more info; testing on more recent KWin versions is very welcome!
+ - Multi-monitor support is limited: docks can be placed only on a single screen.
+ - Tracking virtual desktops / workspaces is only supported on KWin (with some limitations).
+ - EGL rendering under Wayland relies on an officially unsupported interface in GTK (i.e. it uses [gtk_widget_set_double_buffered()](https://developer.gnome.org/gtk3/stable/GtkWidget.html#gtk-widget-set-double-buffered) which is only supported on X11); in practice it works well at least with GTK versions 3.22.30 and 3.24.33 on Wayfire and Sway.
+ - EGL / OpenGL does not work on older KWin versions (5.20). An error message complains about some layer-shell surfaces having a zero size set; this might be related to the above point. Run the dock with the `-c` switch.
+
+## Supporting other compositors
+
+For full functionality, Cairo-Dock requires support for two main features in a compositor:
+ - window positioning
+ - information on currently running apps
+
+While these were available by default to any app on X11, this is not the case on Wayland (due to core design decisions to better separate running apps from each other). Individual compositors might provide these as specific extensions (custom protocols) or plugins. To provide a reasonable user experience in Cairo-Dock, some form of support from the compositor side for these will be necessary.
+
+### Window positioning
+
+Currently, Cairo-Dock uses the [layer-shell](https://github.com/swaywm/wlr-protocols/blob/master/unstable/wlr-layer-shell-unstable-v1.xml) protocol, which is created to provide desktop shell functionality and is emerging as a standard for this purpose (see [here](https://gitlab.freedesktop.org/wayland/wayland-protocols/-/merge_requests/28) for explicit standardization efforts). Layer-shell is based on the concept that the compositor works together with a client app (such as Cairo-Dock) to determine its position. However, this is not a strict requirement. An alternative could be a compositor automatically positioning docks without any involvement on the Cairo-Dock side. Several compositors already provide this kind of functionality, such as a "window rules" option or similar (or such functionality can be easily added as a plugin / addon).
+
+### Taskbar
+
+Currently, Cairo-Dock needs to receive info about running apps from the compositor, and supports several protocols for this purpose. Adding support for additional compositors that use their custom protocol would be relatively easy. Similarly, some other IPC method could be used and will be considered as necessary. For a compositor that currently does not support any such method, writing an extension or plugin would be necessary of course. An alternative is to use Cairo-Dock's DBus interface to add icons that represent running apps. Again, this would work without any modification on our side, but would require a compositor extension specific to Cairo-Dock to call the correct DBus methods whenever any important events happen.
+
+
+
