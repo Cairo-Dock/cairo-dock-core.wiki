@@ -15,9 +15,9 @@ this will create two subdirectories, `cairo-dock-core` and `cairo-dock-plug-ins`
 git pull
 ```
 
-To switch to an older version:
+To switch to an older version (e.g. the latest stable version):
 ```
-git checkout 3.4.1
+git checkout 3.5.1
 ```
 
 To switch back to the latest (likely beta / development) version:
