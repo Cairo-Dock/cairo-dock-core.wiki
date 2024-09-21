@@ -7,7 +7,8 @@ On Fedora, you can run:
 sudo yum install cairo-dock
 ```
 
-The latest stable version is 3.5.0. Most distributions still ship 3.4.1 -- the differences are minimal though (and distribution packages often include additional bug fixes), so it is fine to use this version.
+The latest stable version is 3.5.1. Most distributions still ship 3.4.1 -- the differences are minimal though (and distribution packages often include additional bug fixes), so it is fine to use this version unless you experience problems. For Ubuntu 22.04 and 24.04, the latest stable version is available in our PPA: <br>
+https://launchpad.net/~cairo-dock-team/+archive/ubuntu/ppa
 
 The latest beta version is 3.5.99 which is available by compiling from source, from our [PPA](https://launchpad.net/~cairo-dock-team/+archive/ubuntu/weekly) (for Ubuntu 22.04 and 24.04) and already among the unstable / experimental packages in some distributions (e.g. [Fedora](https://koji.fedoraproject.org/koji/packageinfo?packageID=6187) or [Arch AUR](https://aur.archlinux.org/packages/cairo-dock-core-wayland-git)). The beta version could have new bugs, but also includes additional bugfixes, so it can be worth trying if you experience problems with the stable version.
 
