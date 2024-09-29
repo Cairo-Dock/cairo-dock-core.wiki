@@ -86,7 +86,7 @@ If you use the "Set custom icon" setting for an app (or the "Image's name or pat
 
 ### Unrelated apps are grouped together
 
-This is likely #28 which is fixed in the latest stable version (3.5.1) and also in the beta (3.5.99). If updating to one of these versions does not help, please open a new issue.
+This is likely [#28](https://github.com/Cairo-Dock/cairo-dock-core/issues/28) which is fixed in the latest stable version (3.5.1) and also in the beta (3.5.99). If updating to one of these versions does not help, please open a new issue.
 
 ### Apps are not matched to their launcher
 
