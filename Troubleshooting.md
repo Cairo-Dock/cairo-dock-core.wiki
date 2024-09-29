@@ -69,9 +69,13 @@ This should not happen and is likely a bug in your window manager / compositor. 
 
 Finding the correct icon for some apps to show in the dock can be difficult. This problem can be especially relevant on Wayland (when using the beta), since on X11, there is a direct way for an app to provide an icon. If you experience this, please report an issue with the name of the app and the version of Cairo-Dock you're using, so we can try to improve the matching process. Also, you can set a custom icon (just right click on the app, point on its name and select "Set custom icon" or "Edit" if it is a launcher); see below on how to find a suitable icon.
 
+![How to set a custom icon for an app](custom_icon.png)
+
 ### Wrong or icon for a launcher
 
 If a launcher does not display a correct icon, or behaves strangely (especially after an update), it is recommended to remove it and recreate it by dragging it to the dock from the menu ("Applications Menu" plugin). If it still displays the wrong icon, you might need to manually set it (select "Edit" from the launcher's right click menu and use the "Image's name or path" setting).
+
+![How to set a custom icon for a launcher](launcher_custom_icon.png)
 
 ### How to find an app's icon
 
