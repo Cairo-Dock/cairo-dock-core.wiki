@@ -91,3 +91,7 @@ sudo make install # as root and if you had no errors
 cd ../..
 ```
 
+Notes:
+ - currently, plug-ins will always be installed under the same prefix as core (which is determined using `pkg-config` during configuration)
+ - The Dbus plugin provides an Python interface to interact with Cairo-Dock. Currently, it will try to find an install path that is both under the install prefix and also included in `$PYTHONPATH`. This will likely fail if you're installing to a non-standard prefix.
+
