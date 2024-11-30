@@ -28,7 +28,7 @@ Notes:
 
 ## 2. Set autostart from Cairo-Dock
 
-Alternatively, if using a custom session, start Cairo-Dock manually, right click on it anywhere, and select "Cairo-Dock -> Launch Cairo-Dock on startup" from the menu. This works using the XDG autostart specification, by placing a launcher under `~/.config/autostart` and should work on many desktop environments, but notably not everywhere.
+Alternatively, if using a custom session, start Cairo-Dock manually, right click on it anywhere, and select "Cairo-Dock -> Launch Cairo-Dock on startup" from the menu. This works using the XDG autostart specification, by placing a launcher under `~/.config/autostart` and should work on many desktop environments, but notably not everywhere. To undo this, simply delete `~/.config/autostart/cairo-dock.desktop`.
 
 ## 3. Setup with systemd
 
@@ -69,4 +69,13 @@ Use the autostart plugin, either by enabling it in WCM and adding `cairo-dock` a
 cd = cairo-dock
 ```
 
+# Exiting
+
+## To exit your session
+
+It is recommended to use the "Logout" applet -- it supports the most common desktop environments and setups and offers options for logging out, restarting and shutting down your computer. If one of the options does not work, you can set a custom command for it in the applet's settings (and please open an [issue](https://github.com/Cairo-Dock/cairo-dock-core/issues) with details of your desktop environment).
+
+## To exit Cairo-Dock
+
+Right click anywhere on the dock, select the "Cairo-Dock" submenu (topmost item) and select "Quit". If the "Quit" item is disabled, you can still select it by holding down the Shift key and clicking on it.
 
