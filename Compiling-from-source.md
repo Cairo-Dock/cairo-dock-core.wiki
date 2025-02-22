@@ -37,7 +37,7 @@ optional, for some plugins: valac python3
 Libraries for the core:
 ```
 required: gtk+-3.0 glib-2.0 gthread-2.0 cairo librsvg-2.0 dbus-1 dbus-glib-1 libxml-2.0 xrender gl glu egl libcurl xtst xcomposite xrandr
-optional, for Wayland support: libwayland-dev json-c gtk-layer-shell wayland-scanner
+optional, for Wayland support: libwayland-dev json-c gtk-layer-shell
 ```
 
 Libraries for the plugins:
@@ -85,13 +85,30 @@ After running `cmake`, a summary will be printed with compilation options that w
 cd cairo-dock-plug-ins
 mkdir build
 cd build
-cmake .. -DCMAKE_BUILD_TYPE=Release
+cmake .. -DCMAKE_INSTALL_PREFIX=/usr/local -DCMAKE_BUILD_TYPE=Release
 make # or e.g. make -j 4 on a quad-core CPU
 sudo make install # as root and if you had no errors
 cd ../..
 ```
 
 Notes:
- - currently, plug-ins will always be installed under the same prefix as core (which is determined using `pkg-config` during configuration)
- - The Dbus plugin provides an Python interface to interact with Cairo-Dock. Currently, it will try to find an install path that is both under the install prefix and also included in `$PYTHONPATH`. This will likely fail if you're installing to a non-standard prefix.
+ - Currently, plug-ins must always be installed under the same prefix as core; this is best achieved by explicitly using the `-DCMAKE_INSTALL_PREFIX` option (using the same value as for the core). This is especially important if you have multiple versions of Cairo-Dock installed.
+ - Individual plugins can be enabled or disabled by specific CMake options, e.g. use `-Denable-mail=False` to disable the "Mail" plugin.
+ - Plugins will be disabled if their specific dependencies are not found (with a warning message about missing dependencies).
+ - The Dbus plugin provides a Python interface to interact with Cairo-Dock. Currently, it will try to find an install path that is both under the install prefix and also included in `$PYTHONPATH`. This will likely fail if you're installing to a non-standard prefix.
+
+
+## Using a non-standard prefix
+
+For best results, it is recommended to install under `/usr/local` which is considered "standard" and is well supported on most distributions. When installing in a custom prefix (e.g. `/opt` or under a user directory), pay attention to the following:
+ - Make sure you set the same `-DCMAKE_INSTALL_PREFIX` when compiling the core and plugins.
+ - If using an older version, you will likely also need to set the `PKG_CONFIG_PATH` environment variable to point to the appropriate `pkgconfig` directory under the installation prefix when building the plugins (e.g. `/opt/lib/pkgconfig`).
+ - If the binary directory is not in `PATH`, you will need to ensure that Cairo-Dock is started using the full path (e.g. `/opt/bin/cairo-dock` instead of just `cairo-dock`).
+ - On older versions, you will need to adjust the `LD_LIBRARY_PATH` environment variable to include the library path under the prefix. This is not required on the latest git master.
+ - The Python and Ruby interfaces currently cannot be installed in a non-standard prefix; this will mean that external plugins written in these languages will not work. This will be fixed in an upcoming release.
+ - Using a custom prefix will typically mean that the `cairo-dock.desktop` file will not be in a location that is automatically picked up by other apps (so that you will not have a "Cairo-Dock" entry in your menus, etc.)
+ - Also, the desktop session will likely not be available (as the session files will be installed in a non-standard location); you will need to manually copy / symlink files under `${prefix}/share/xsessions` (`cairo-dock-*.desktop`) and `${prefix}/share/gnome-session/sessions` (`cairo-dock-*.session`) to the respective directories under `/usr` or `/usr/local` (i.e. `/usr/local/share/xsessions` and `/usr/local/share/gnome-session/sessions`).
+ - The same applies to systemd target files that are installed under `${prefix}/lib/systemd/user`: `gnome-session-x11@cairo-dock-*.target` and `cairo-dock.service`; these should be symlinked under `/usr/local/lib/systemd/user` or under `~/.local/systemd/user`.
+ - When running under KWin (including KDE / Plasma) the taskbar will not work unless the `cairo-dock.desktop` file is placed in a "standard" location (i.e. under `/usr/local/share/applications`); you will need to copy or symlink it from under the installation prefix (e.g. `/opt/share/applications/cairo-dock.desktop`)
+
 
