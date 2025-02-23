@@ -2,7 +2,7 @@
 
 ### X11 vs Wayland
 
-The default desktop environment on a growing number of Linux distributions uses Wayland, which is currently only supported be the beta version of Cairo-Dock (3.5.99; see the [Installation](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Installation) page) and only on a limited set of compositors (see [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Wayland-support)). If you are experiencing strange issues, it is worth checking if your are running a supported setup. To check if you are running Wayland, refer to the `XDG_SESSION_TYPE` environment variable, i.e. run the following in a terminal:
+The default desktop environment on a growing number of Linux distributions uses Wayland, which is currently only supported on the beta version of Cairo-Dock (3.5.99; see the [Installation](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Installation) page) and only on a limited set of compositors (see [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Wayland-support)). If you are experiencing strange issues, it is worth checking if your are running a supported setup. To check if you are running Wayland, refer to the `XDG_SESSION_TYPE` environment variable, i.e. run the following in a terminal:
 ```
 echo $XDG_SESSION_TYPE
 ```
@@ -54,6 +54,18 @@ If Cairo-Dock shows up in an unexpected position, this is most likely the conseq
 
 Support for HiDPI screens on X11 is incomplete, this can cause reduced quality rendering.
 
+### Cairo-Dock cannot start due to "undefined symbol" error
+
+When trying to run the dock from a terminal the following (or a similar) message is displayed and it does not start:
+```
+/usr/local/bin/cairo-dock: symbol lookup error: /usr/local/bin/cairo-dock: undefined symbol: g_bForceWayland
+```
+This is typically caused by having multiple versions of Cairo-Dock installed and the shared libraries of one being picked up when trying to start it. To solve it:
+ - if you installed Cairo-Dock via your package manager (or from the PPA), it is recommended to remove it and reinstall
+ - if installing from source, you might need to set the `LD_LIBRARY_PATH` environment variable to contain the "lib" directory under the installation prefix (this should not be necessary for the latest beta anymore)
+ - in some cases, you might need to run `sudo ldconfig` after installing / updating from source
+In any case, it is recommended to only keep one version of the dock installed. Versions compiled from source should be uninstallable by running `sudo make uninstall` from the build directory.
+
 ### The dock disappeared
 
 It is possible that the auto-hide feature is activated. Typically, Cairo-Dock can be recalled by moving the mouse to the edge of the screen where it would normally appear. Auto-hide can be disabled in the [settings](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Configuration). It is also possible that the dock is hidden by an open window. Try moving any open window out of the way. You can [configure](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Configuration) the dock to appear always on top or reserve space for itself. You can also use the "ShowDock" DBus method to reveal a hidden dock, e.g. by running the following from a terminal:
@@ -94,4 +106,15 @@ This can happen if the ID reported by an app does not match what is expected bas
 
 ![how to manually identify an app for a launcher](custom_class.png)
 
+### No themes are available
+
+There has been a lot of theme packages contributed by users that help with customizing the look and feel of Cairo-Dock. These are however not distributed in the main repositories, but are downloaded on demand when you select the "Themes" panel among the settings. Recently, these were moved to a new location (actually to a Github repo [here](https://github.com/Cairo-Dock/glxdock-repository)) which will make older versions of Cairo-Dock not find them. You can fix this by upgrading to the newest version (Git master), or adding the following command line option:
+```
+cairo-dock -S https://raw.githubusercontent.com/Cairo-Dock/glxdock-repository/refs/heads/main/themes
+```
+This change will be backported to the stable version (3.5) soon as well.
+
+### The weather applet is not working
+
+The previous provider for the weather applet is not available anymore, so it will not work on older versions. It was recently changed and should work again on the latest beta / rc (3.5.99 available from git). However, you need to manually supply your coordinates (right click on its icon, point to "weather" and select "Edit"; select the "Configuration" tab and there should be an entry for latitude and longitude). You can figure out your approximate location using any online map (e.g. on OpenStreetMap and Google Maps, it is displayed in the address bar as you move the map, with the latitude first). An option to select location directly will be added in a later version. Note that there is also a bug which causes the location to reset when you change themes; this will be fixed in a later version as well.
 
