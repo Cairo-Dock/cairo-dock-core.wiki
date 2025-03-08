@@ -27,15 +27,16 @@ Optionally, if using Wayfire, [this plugin](https://github.com/dkondor/wayfire-s
  - Taskbar.
  - Hiding and recalling docks hidden or kept below.
  - Wayfire-specific features: custom protocol for recalling the dock, [scale](https://github.com/dkondor/wayfire-scale-ipc) for "present windows", toggle menu feature.
- - KWin-specific features: basic support for workspaces, detecting if windows overlap the dock
+ - KWin-specific features: workspaces, detecting if windows overlap the dock
+ - Labwc-specific: basic support for workspaces (display and switching; cannot track which window is on which workspace)
 
 ## Known issues and limitations
  - It is not possible to set global keyboard shortcuts for actions.
  - Subdocks disappear when an app is activated (this is a limitation of using xdg-popups; seems not the be an issue on KWin).
  - "Keep the dock below" option is buggy on KWin (at least version 5.24). See [here](https://bugs.kde.org/show_bug.cgi?id=480795) for more info; testing on more recent KWin versions is very welcome!
  - Multi-monitor support is limited: docks can be placed only on a single screen.
- - Tracking virtual desktops / workspaces is only supported on KWin (with some limitations).
- - EGL rendering under Wayland relies on an officially unsupported interface in GTK (i.e. it uses [gtk_widget_set_double_buffered()](https://developer.gnome.org/gtk3/stable/GtkWidget.html#gtk-widget-set-double-buffered) which is only supported on X11); in practice it works well at least with GTK versions 3.22.30 and 3.24.33 on Wayfire and Sway.
+ - Tracking virtual desktops / workspaces is only supported on KWin and Labwc (with some limitations).
+ - EGL rendering under Wayland relies on an officially unsupported interface in GTK (i.e. it uses [gtk_widget_set_double_buffered()](https://developer.gnome.org/gtk3/stable/GtkWidget.html#gtk-widget-set-double-buffered) which is only supported on X11); in practice it works well at least with GTK versions 3.22.30 -- 3.24.41 on recent versions of all compositors tested.
  - EGL / OpenGL does not work on older KWin versions (5.20). An error message complains about some layer-shell surfaces having a zero size set; this might be related to the above point. Run the dock with the `-c` switch.
  - Placement of desklets does not work; desklets behave as regular windows and need to be positioned manually (see below for an example).
 
@@ -67,11 +68,11 @@ While these were available by default to any app on X11, this is not the case on
 
 ### Window positioning
 
-Currently, Cairo-Dock uses the [layer-shell](https://github.com/swaywm/wlr-protocols/blob/master/unstable/wlr-layer-shell-unstable-v1.xml) protocol, which is created to provide desktop shell functionality and is emerging as a standard for this purpose (see [here](https://gitlab.freedesktop.org/wayland/wayland-protocols/-/merge_requests/28) for explicit standardization efforts). Layer-shell is based on the concept that the compositor works together with a client app (such as Cairo-Dock) to determine its position. However, this is not a strict requirement. An alternative could be a compositor automatically positioning docks without any involvement on the Cairo-Dock side. Several compositors already provide this kind of functionality, such as a "window rules" option or similar (or such functionality can be easily added as a plugin / addon).
+Currently, Cairo-Dock uses the [layer-shell](https://wayland.app/protocols/wlr-layer-shell-unstable-v1) protocol, which is created to provide desktop shell functionality and is emerging as a standard for this purpose (see [here](https://gitlab.freedesktop.org/wayland/wayland-protocols/-/merge_requests/28) for explicit standardization efforts). Layer-shell is based on the concept that the compositor works together with a client app (such as Cairo-Dock) to determine its position. However, this is not a strict requirement. An alternative could be a compositor automatically positioning docks without any involvement on the Cairo-Dock side. Several compositors already provide this kind of functionality, such as a "window rules" option or similar (or such functionality can be easily added as a plugin / addon).
 
 ### Taskbar
 
-Currently, Cairo-Dock needs to receive info about running apps from the compositor, and supports several protocols for this purpose. Adding support for additional compositors that use their custom protocol would be relatively easy. Similarly, some other IPC method could be used and will be considered as necessary. For a compositor that currently does not support any such method, writing an extension or plugin would be necessary of course. An alternative is to use Cairo-Dock's DBus interface to add icons that represent running apps. Again, this would work without any modification on our side, but would require a compositor extension specific to Cairo-Dock to call the correct DBus methods whenever any important events happen.
+Currently, Cairo-Dock needs to receive info about running apps from the compositor, and supports several protocols for this purpose. Adding support for additional compositors that use their custom protocol would be relatively easy. Similarly, some other IPC method could be used and will be considered as necessary. For a compositor that currently does not support any such method, writing an extension or plugin would be necessary of course. An alternative is to use Cairo-Dock's DBus interface to add icons that represent running apps. However, this would require at least some modifications to how the DBus interface works and of course a matching IPC plugin on the compositor side.
 
 
 
