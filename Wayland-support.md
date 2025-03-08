@@ -37,6 +37,25 @@ Optionally, if using Wayfire, [this plugin](https://github.com/dkondor/wayfire-s
  - Tracking virtual desktops / workspaces is only supported on KWin (with some limitations).
  - EGL rendering under Wayland relies on an officially unsupported interface in GTK (i.e. it uses [gtk_widget_set_double_buffered()](https://developer.gnome.org/gtk3/stable/GtkWidget.html#gtk-widget-set-double-buffered) which is only supported on X11); in practice it works well at least with GTK versions 3.22.30 and 3.24.33 on Wayfire and Sway.
  - EGL / OpenGL does not work on older KWin versions (5.20). An error message complains about some layer-shell surfaces having a zero size set; this might be related to the above point. Run the dock with the `-c` switch.
+ - Placement of desklets does not work; desklets behave as regular windows and need to be positioned manually (see below for an example).
+
+### Positioning desklets
+
+This requires either manually setting a position, or setting up a "window rule" if your compositor has such a functionality. E.g. on Wayfire, you can use the [window-rules plugin](https://github.com/WayfireWM/wayfire/wiki/Configuration#window-rules) to set a default position for desklets and also to keep them on top (or below). E.g. to set a specific position for the "clock" plugin, add the following to the `[window-rules]` section of your `wayfire.ini` configuration:
+
+```
+cd_clock = on created if title is "cairo-dock-desklet-clock" then move 1100 40
+```
+
+Note: the window title of any desklet will start with "cairo-dock-desklet-" followed by the plugin name. This only set an initial position; you can still move the desklet to a new position by dragging it afterwards.
+
+To make all desklets appear always on top and sticky (appear on all workspaces), add the following:
+
+```
+cd_desklet_on_top = on created if title contains "cairo-dock-desklet" then set always_on_top
+cd_desklet_sticky = on created if title contains "cairo-dock-desklet" then set sticky
+```
+
 
 ## Supporting other compositors
 
