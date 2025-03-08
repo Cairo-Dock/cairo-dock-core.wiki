@@ -15,8 +15,8 @@ Compilation: see the [guide](https://github.com/Cairo-Dock/cairo-dock-core/wiki/
 ```
 
 To be usable, the following protocols need to be supported by the compositor:
- - [layer-shell](https://github.com/swaywm/wlr-protocols/blob/master/unstable/wlr-layer-shell-unstable-v1.xml): this is required for positioning the dock on the screen (recommended at least version 4 to allow the dock to receive keyboard events).
- - one of the following protocols to provide taskbar functionality: [wlr-foreign-toplevel-management](https://github.com/swaywm/wlr-protocols/blob/master/unstable/wlr-foreign-toplevel-management-unstable-v1.xml), [plasma-window-management](https://invent.kde.org/libraries/plasma-wayland-protocols/-/blob/master/src/protocols/plasma-window-management.xml) or [cosmic-toplevel-management](https://github.com/pop-os/cosmic-protocols/tree/main/unstable)
+ - [layer-shell](https://wayland.app/protocols/wlr-layer-shell-unstable-v1): this is required for positioning the dock on the screen (recommended at least version 4 to allow the dock to receive keyboard events).
+ - one of the following protocols to provide taskbar functionality: [wlr-foreign-toplevel-management](https://wayland.app/protocols/wlr-foreign-toplevel-management-unstable-v1), [plasma-window-management](https://wayland.app/protocols/kde-plasma-window-management) or [cosmic-toplevel-management](https://wayland.app/protocols/cosmic-toplevel-management-unstable-v1)
 
 Optionally, if using Wayfire, [this plugin](https://github.com/dkondor/wayfire-scale-ipc) provides the "present windows" feature (when an icon with a group of windows is clicked).
 
