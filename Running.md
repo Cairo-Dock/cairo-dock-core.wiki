@@ -62,12 +62,23 @@ Go to "Kde System Settings > Startup and Shutdown > Autostart > Add a program", 
 
 Autostart is configured in `~/.config/openbox/autostart.sh`. Simply add a line with `cairo-dock &`.
 
+### Labwc
+
+Similarly to openbox, autostart items can be added to `.config/labwc/autostart`. Simply add a line with `cairo-dock &`.
+
 ### Wayfire
 
 Use the autostart plugin, either by enabling it in WCM and adding `cairo-dock` as one item, or by editing `~/.config/wayfire.ini` and adding the following line under `[autostart]`:
 ```
 cd = cairo-dock
 ```
+
+## 5. Wayfire session
+
+A (still experimental) desktop session based on Wayfire that runs Cairo-Dock is available here: https://github.com/dkondor/cairo-dock-wayland-session
+
+Please report any problems in the issue tracker there. After more testing, the plan is to release this session together with Cairo-Dock.
+
 
 # Exiting
 
