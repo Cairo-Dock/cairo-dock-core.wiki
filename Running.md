@@ -22,6 +22,7 @@ This is the recommended method unless you prefer to run a specific desktop envir
 
 Notes:
  - You need several necessary components installed for this to work. Most importantly, the desktop session files (`-Denable-dekstop-manager=True` options if compiling from source, or the `cairo-dock-gnome-session` package if using our [PPA](https://launchpad.net/~cairo-dock-team/+archive/ubuntu/weekly)), GNOME desktop components and Compiz (or Metacity).
+ - If you installed Cairo-Dock from source, you may need to symlink the desktop session files to a location that is recognized by your system; see [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Compiling-from-source#using-a-non-standard-prefix) for more information.
  - This currently works only with X11. If using Wayland, you need to start a session corresponding to your compositor and use one of the below methods to automatically start Cairo-Dock.
  - Several aspects of the desktop can be configured from the GNOME Settings app (available in the menu as "System Tools -> Preferences -> Settings" or from the terminal as `gnome-control-center`) and the GNOME Tweaks app ("Tweaks" in the menu or `gnome-tweaks` from a terminal)
  - If using Compiz, additional useful settings are available in the "CompizConfig Settings Manager" (available in "System Tools -> Preferences" or by running `ccsm` from terminal; might not be installed by default)
