@@ -140,4 +140,20 @@ src/gldit/gldi-config.h
 src/gldit/gldi-module-config.h
 ```
 
+### The dock starts but shows an error about "No plug-ins were found."
+
+When running from the terminal, you may also see error messages like the following:
+```
+warning :  (src/gldit/cairo-dock-module-manager.c:gldi_module_new_from_so_file:214)  
+  this module ('.../lib/cairo-dock/libcd-Cairo-Penguin.so') was compiled for Cairo-Dock ABI version 20250213, but currently running Cairo-Dock with ABI version 20250629
+  It will be ignored
+```
+Or messages about "symbols not found".
+
+This typically results in the dock being almost unusable (things look weird, missing functionality, etc.), and is caused by an incomplete installation: plug-ins are either not installed, installed in a location where they cannot be found or an incompatible version of them is installed. How to fix this depends on how you installed Cairo-Dock:
+ - If you installed Cairo-Dock with your [package manager](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Installation): check if any updates are available for the plug-ins as well (e.g. `sudo apt update` followed by `sudo apt upgrade` on Debian / Ubuntu). If using our [weekly PPA](https://launchpad.net/~cairo-dock-team/+archive/ubuntu/weekly), it is possible that the core and plug-ins packages will go out of sync for a short time (since they are built and published automatically); this will typically resolve itself in a couple of hours, after which you can update. If the problem persist, please report a bug here.
+ - If you built Cairo-Dock [from source](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Compiling-from-source): to get a functioning dock, you need to build and install both the [core](https://github.com/Cairo-Dock/cairo-dock-core) and the [plug-ins](https://github.com/Cairo-Dock/cairo-dock-plug-ins) packages. If you already installed the plug-ins, you may need to recompile and reinstall them after an update to core (run `make` and `sudo make install` in the build directory). You may also need to update them first (`git pull`). In rare cases, it is possible to end up with multiple versions of Cairo-Dock and / or the plug-ins being installed, or an installation in the wrong place (this can especially happen if using a custom prefix, or having a version installed from your package manager). When configuring the plug-ins with `cmake`, it is best to explicitly give the prefix where the core is installed with the `-DCMAKE_PREFIX_PATH=[prefix]` argument.
+
+
+
 
