@@ -20,6 +20,14 @@ To be usable, the following protocols need to be supported by the compositor:
 
 Optionally, if using Wayfire, [this plugin](https://github.com/dkondor/wayfire-scale-ipc) provides the "present windows" feature (when an icon with a group of windows is clicked).
 
+## Using Cairo-Dock in a Wayland session
+
+For now, it is recommended to first set up your session as normal (using any session files provided with your compositor) and then configure your compositor to autostart Cairo-Dock upon log in. This typically requires a compositor-specific setting (e.g. if using Wayfire, you can use [WCM](https://github.com/WayfireWM/wcm), or if using KWin / KDE Plasma, you can add autostart programs in your system settings).
+
+Alternatively, if you session is based on systemd, you can use the unit provided by Cairo-Dock to make it start automatically -- see [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Running#3-setup-with-systemd).
+
+An unofficial "desktop session" based on Wayfire is also provided here: https://github.com/dkondor/cairo-dock-wayland-session
+
 ## Main features working
  - Dock positioning along a screen edge and keeping above / below and reserving space with the layer-shell protocol.
  - Proper positioning of subdocks, menus and dialogs.
