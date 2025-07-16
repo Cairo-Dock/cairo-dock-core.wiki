@@ -28,15 +28,18 @@ Optionally, if using Wayfire, [this plugin](https://github.com/dkondor/wayfire-s
  - Hiding and recalling docks hidden or kept below.
  - HiDPI displays only with integer scale factors.
  - Wayfire-specific features: custom protocol for recalling the dock, [scale](https://github.com/dkondor/wayfire-scale-ipc) for "present windows", toggle menu feature.
- - KWin-specific features: workspaces, detecting if windows overlap the dock
- - Labwc-specific: basic support for workspaces (display and switching; cannot track which window is on which workspace)
+ - KWin-specific features: workspaces, detecting if windows overlap the dock, tracking window positions among workspaces
+ - Labwc / Cosmic: basic support for workspaces (display and switching; only one "workspace group" supported, this can lead to problems with multiple monitors)
+ - Cosmic: detecting if windows overlap the dock
 
 ## Known issues and limitations
  - It is not possible to set global keyboard shortcuts for actions.
  - Subdocks disappear when an app is activated (this is a limitation of using xdg-popups; seems not the be an issue on KWin).
  - "Keep the dock below" option is buggy on older KWin (at least version 5.24). Works well on recent versions (tested on version 6.4.1).
  - Multi-monitor support is limited: docks can be placed only on a single screen.
- - Tracking virtual desktops / workspaces is only supported on KWin and Labwc (with some limitations).
+ - Tracking virtual desktops / workspaces: displayed layout can be wrong (KWin).
+ - Tracking virtual desktops / workspaces: only one "workspace group" is supported, with multiple monitors, not all workspaces will be tracked (Cosmic / Labwc).
+ - Cosmic: tracking window positions across multiple monitors is buggy.
  - EGL rendering under Wayland relies on an officially unsupported interface in GTK (i.e. it uses [gtk_widget_set_double_buffered()](https://developer.gnome.org/gtk3/stable/GtkWidget.html#gtk-widget-set-double-buffered) which is only supported on X11); in practice it works well at least with GTK versions 3.22.30 -- 3.24.41 on recent versions of all compositors tested.
  - EGL / OpenGL does not work very old KWin versions (5.20). An error message complains about some layer-shell surfaces having a zero size set; this might be related to the above point. Run the dock with the `-c` switch.
  - Placement of desklets does not work; desklets behave as regular windows and need to be positioned manually (see below for an example).
