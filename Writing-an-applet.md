@@ -77,7 +77,7 @@ act as launcher = false
 
 The `demo.conf` file lists all the options of your applet (it usually has 3 groups: icon options, desklet options, and parameters, where you add your parameters).
 See any applet in `~/.config/cairo-dock/current_theme/plug-ins` for some examples.
-See [the options list](http://www.glx-dock.org/ww_page.php?p=Documentation&lang=en#30-List%20and%20Syntax%20of%20Widget%20Descriptors) for more details.
+See the options list [below](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Writing-an-applet#list-and-syntax-of-widget-descriptors) for more details.
 
 
 ## Overriding the methods you need
