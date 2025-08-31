@@ -155,5 +155,23 @@ This typically results in the dock being almost unusable (things look weird, mis
  - If you built Cairo-Dock [from source](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Compiling-from-source): to get a functioning dock, you need to build and install both the [core](https://github.com/Cairo-Dock/cairo-dock-core) and the [plug-ins](https://github.com/Cairo-Dock/cairo-dock-plug-ins) packages. If you already installed the plug-ins, you may need to recompile and reinstall them after an update to core (run `make` and `sudo make install` in the build directory). You may also need to update them first (`git pull`). In rare cases, it is possible to end up with multiple versions of Cairo-Dock and / or the plug-ins being installed, or an installation in the wrong place (this can especially happen if using a custom prefix, or having a version installed from your package manager). When configuring the plug-ins with `cmake`, it is best to explicitly give the prefix where the core is installed with the `-DCMAKE_PREFIX_PATH=[prefix]` argument.
 
 
+### Launching apps fails or takes too long (D-Bus activatable case)
+
+Clicking on a launcher, it animates, but nothing happens. This can be caused by some environment variables not set in your session. To workaround this, try opening a terminal (or using the "terminal" plugin if you're unable to open a terminal app as well) and running the following command:
+```
+dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY
+```
+After this, try again; if this fixes the problem, you need to configure the command to run automatically after login, i.e. add it to your desktop environment's autostart configuration. E.g.
+ - Wayfire: https://github.com/WayfireWM/wayfire/wiki/Tips-&-Tricks#gtk3-applications-slow-startup-or-desktop-files-not-opening
+ - Sway: https://github.com/swaywm/sway/wiki#systemd-and-dbus-activation-environments
+ - Labwc: should be setup automatically, but you can use edit its [autostart](https://github.com/labwc/labwc/blob/master/docs/autostart) configuration. See also https://labwc.github.io/getting-started.html
+
+
+### Launching some apps still fails (e.g. Zotero)
+
+Some apps have "complicated" launchers that we currently cannot parse correctly. This is rare, but a prominent example is Zotero: if you follow their [installation instructions for Linux](https://www.zotero.org/support/installation), you will be able to add a launcher, but it will not be possible to actually launch it. Currently, the only workaround is to manually edit the launcher and specify the command to run: right click on the launcher, point to the item with the app's name, and select "Edit" from the submenu. Enter to command in the "Command to launch on click" field. In the specific case of Zotero, you will need to input the full path to the `zotero` executable (the same location where you symlinked the `zotero.desktop` file if you followed their installation guide).
+
+<img width="1020" height="664" alt="zotero" src="https://github.com/user-attachments/assets/ea0ee99f-8bcb-4ce3-9caa-7e249b789b6b" />
+
 
 
