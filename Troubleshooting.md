@@ -81,13 +81,13 @@ This should not happen and is likely a bug in your window manager / compositor. 
 
 Finding the correct icon for some apps to show in the dock can be difficult. This problem can be especially relevant on Wayland (when using the beta), since on X11, there is a direct way for an app to provide an icon. If you experience this, please report an issue with the name of the app and the version of Cairo-Dock you're using, so we can try to improve the matching process. Also, you can set a custom icon (just right click on the app, point on its name and select "Set custom icon" or "Edit" if it is a launcher); see below on how to find a suitable icon.
 
-![How to set a custom icon for an app](custom_icon.png)
+[[https://raw.githubusercontent.com/wiki/Cairo-Dock/cairo-dock-core/custom_icon.png|alt=How to set a custom icon for an app]]
 
 ### Wrong or icon for a launcher
 
 If a launcher does not display a correct icon, or behaves strangely (especially after an update), it is recommended to remove it and recreate it by dragging it to the dock from the menu ("Applications Menu" plugin). If it still displays the wrong icon, you might need to manually set it (select "Edit" from the launcher's right click menu and use the "Image's name or path" setting).
 
-![How to set a custom icon for a launcher](launcher_custom_icon.png)
+[[https://raw.githubusercontent.com/wiki/Cairo-Dock/cairo-dock-core/launcher_custom_icon.png|alt=How to set a custom icon for a launcher]]
 
 ### How to find an app's icon
 
@@ -104,7 +104,7 @@ This is likely [#28](https://github.com/Cairo-Dock/cairo-dock-core/issues/28) wh
 
 This can happen if the ID reported by an app does not match what is expected based on its metadata (.desktop file). This can be a bug in the app or mean that it is incorrectly installed. More recent versions of Cairo-Dock, especially the beta (3.5.99) include some heuristics to work this around. This can be worked around by editing the launcher, expanding the "Extra parameters" (hidden by default) and entering a value for the "Class of the program". Typically, clicking on "Grab" and then on one of the app's open windows will work. Please also report the issue here so that we can look into adding a workaround.
 
-![how to manually identify an app for a launcher](custom_class.png)
+[[https://raw.githubusercontent.com/wiki/Cairo-Dock/cairo-dock-core/custom_class.png|alt=how to manually identify an app for a launcher]]
 
 ### No themes are available
 
