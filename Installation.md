@@ -14,7 +14,9 @@ The latest beta version is 3.5.99 which is available by compiling from source, f
 
 ## Requirements
 
-Cairo-Dock currently runs on Linux under a variety of desktop environments. On X11, it requires a composite manager, which is nowadays incorporated in most window managers. For certain lightweight WMs, running a standalone compositor is recommended, such as [xcompmgr](https://gitlab.freedesktop.org/xorg/app/xcompmgr/) or [picom](https://picom.app/).
+Cairo-Dock currently runs on Linux under a variety of desktop environments based on X11 and Wayland. Other UNIX-like systems should also be supported as long as they run a desktop based on X11 or one of the supported Wayland compositors (e.g. BSD); however, these are untested. Testing and patches to support non-Linux systems are very welcome though :)
+
+On X11, Cairo-Dock requires a composite manager, which is nowadays incorporated in most window managers. For certain lightweight WMs, running a standalone compositor is recommended, such as [xcompmgr](https://gitlab.freedesktop.org/xorg/app/xcompmgr/) or [picom](https://picom.app/).
 
 Running Cairo-Dock on Wayland is currently only supported in the beta version (3.5.99) and only on environments / compositors that support the [wlr-layer-shell protocol](https://wayland.app/protocols/wlr-layer-shell-unstable-v1) (see also [here](https://gitlab.freedesktop.org/wlroots/wlroots/-/wikis/Projects-which-use-wlroots) and [here](https://github.com/solarkraft/awesome-wlroots?tab=readme-ov-file#compositors) for possible candidates).
 
