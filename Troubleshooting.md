@@ -166,6 +166,12 @@ After this, try again; if this fixes the problem, you need to configure the comm
  - Sway: https://github.com/swaywm/sway/wiki#systemd-and-dbus-activation-environments
  - Labwc: should be setup automatically, but you can use edit its [autostart](https://github.com/labwc/labwc/blob/master/docs/autostart) configuration. See also https://labwc.github.io/getting-started.html
 
+To help diagnosing this problem and as a possible workaround, Cairo-Dock now supports the following command-line arguments:
+ - `--disable-systemd` Will not use systemd to launch apps (they will be started as a child process of Cairo-Dock). Note that this can result in accounting the resource use of any app launched to Cairo-Dock itself (see e.g. https://github.com/Cairo-Dock/cairo-dock-core/issues/51).
+ - `--disable-dbus-activation` Do not use [DBus activation](https://specifications.freedesktop.org/desktop-entry-spec/latest/dbus.html) to launch apps (normally this is preferred for apps that support it).
+ - `--force-gio-launch` Do not use custom code to parse commands to launch, but rely on [GLib / GIO functions](https://docs.gtk.org/gio/method.AppInfo.launch_uris.html) to launch apps (implies `--disable-systemd` and incompatible with `--disable-dbus-activation`).
+
+If any of these workarounds are necessary, please open a new issue and include the name of the app that fails to launch normally, your desktop environment, and whether systemd is active.
 
 ### Launching some apps still fails (e.g. Zotero)
 
