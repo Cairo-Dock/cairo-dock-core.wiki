@@ -17,7 +17,7 @@ git pull
 
 To switch to an older version (e.g. the latest stable version):
 ```
-git checkout 3.5.2
+git checkout 3.6.0
 ```
 
 To switch back to the latest (likely beta / development) version:
@@ -33,6 +33,7 @@ required: cmake make pkg-config gettext gcc (or any other C compiler)
 optional, for Wayland support: extra-cmake-modules wayland-scanner wayland-protocols
 optional, for some plugins: valac python3
 ```
+Note: recent version of Cairo-Dock (>= 3.5.99) theoretically require a C23 compiler. However, only some features are used (most notably unnamed function parameters, see [#147](https://github.com/Cairo-Dock/cairo-dock-core/issues/147)), so relatively recent version of gcc (>=11) and clang work in practice even if they don't provide full C23 support.
 
 Libraries for the core:
 ```
