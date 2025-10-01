@@ -2,7 +2,7 @@
 
 ### X11 vs Wayland
 
-The default desktop environment on a growing number of Linux distributions uses Wayland, which is currently only supported on the beta version of Cairo-Dock (3.5.99; see the [Installation](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Installation) page) and only on a limited set of compositors (see [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Wayland-support)). If you are experiencing strange issues, it is worth checking if your are running a supported setup. To check if you are running Wayland, refer to the `XDG_SESSION_TYPE` environment variable, i.e. run the following in a terminal:
+The default desktop environment on a growing number of Linux distributions uses Wayland, which is currently only supported on the latest version of Cairo-Dock (3.6.0; see the [Installation](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Installation) page) and only on a limited set of compositors (see [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Wayland-support)). If you are experiencing strange issues, it is worth checking if your are running a supported setup. To check if you are running Wayland, refer to the `XDG_SESSION_TYPE` environment variable, i.e. run the following in a terminal:
 ```
 echo $XDG_SESSION_TYPE
 ```
@@ -34,7 +34,7 @@ Please check below first if your issue is already known / has a workaround. If n
  - the desktop environment and / or window manager or Wayland compositor you're running
  - whether running without OpenGL (from a terminal, run `cairo-dock -c`) helps
 
-On a recent version of Cairo-Dock (3.5.99 or newer), many of this info is available by right clicking the dock, selecting "Cairo-Dock" (the topmost item) and "About" and then the "Technical info" tab -- just copy the text from there. On older versions, the "About" dialog only shows the version of Cairo-Dock (which is still useful). If you cannot run Cairo-Dock at all (it crashes on startup), then try to run it from a terminal and copy the information that gets printed out there.
+On a recent version of Cairo-Dock (>= 3.6.0), many of this info is available by right clicking the dock, selecting "Cairo-Dock" (the topmost item) and "About" and then the "Technical info" tab -- just copy the text from there. On older versions, the "About" dialog only shows the version of Cairo-Dock (which is still useful). If you cannot run Cairo-Dock at all (it crashes on startup), then try to run it from a terminal and copy the information that gets printed out there.
 
 # Common issues
 
@@ -48,11 +48,11 @@ This is caused by the lack of compositioning on X11, see above.
 
 ### Wrong / random position
 
-If Cairo-Dock shows up in an unexpected position, this is most likely the consequence of running it on an unsupported Wayland compositor (or running an unsupported version). See [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Wayland-support) for more info. On X11, the dock can be freely moved by ALT + drag with the left mouse button, and the position should be remembered.
+If Cairo-Dock shows up in an unexpected position, this is most likely the consequence of running it on an unsupported Wayland compositor (or running an unsupported version). See [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Wayland-support) for more info. On X11, the dock can be freely moved by ALT + drag with the left mouse button, and the position should be remembered. On older versions (< 3.6.0) this can also happen on HiDPI screen (if a > 1 scale factor is used).
 
 ### Too small or blurry icons / text
 
-Support for HiDPI screens on X11 is incomplete, this can cause reduced quality rendering.
+Support for HiDPI screens is available in the latest stable version (>= 3.6.0), so please report a new issue if this still happens.
 
 ### Cairo-Dock cannot start due to "undefined symbol" error
 
@@ -79,7 +79,7 @@ This should not happen and is likely a bug in your window manager / compositor. 
 
 ### Missing / wrong icon for some apps
 
-Finding the correct icon for some apps to show in the dock can be difficult. This problem can be especially relevant on Wayland (when using the beta), since on X11, there is a direct way for an app to provide an icon. If you experience this, please report an issue with the name of the app and the version of Cairo-Dock you're using, so we can try to improve the matching process. Also, you can set a custom icon (just right click on the app, point on its name and select "Set custom icon" or "Edit" if it is a launcher); see below on how to find a suitable icon.
+Finding the correct icon for some apps to show in the dock can be difficult. This problem can be especially relevant on Wayland, since on X11, there is a direct way for an app to provide an icon. If you experience this, please report an issue with the name of the app and the version of Cairo-Dock you're using, so we can try to improve the matching process. Also, you can set a custom icon (just right click on the app, point on its name and select "Set custom icon" or "Edit" if it is a launcher); see below on how to find a suitable icon.
 
 [[https://raw.githubusercontent.com/wiki/Cairo-Dock/cairo-dock-core/custom_icon.png|alt=How to set a custom icon for an app]]
 
@@ -98,25 +98,25 @@ If you use the "Set custom icon" setting for an app (or the "Image's name or pat
 
 ### Unrelated apps are grouped together
 
-This is likely [#28](https://github.com/Cairo-Dock/cairo-dock-core/issues/28) which is fixed in the latest stable version (3.5.1) and also in the beta (3.5.99). If updating to one of these versions does not help, please open a new issue.
+This is likely [#28](https://github.com/Cairo-Dock/cairo-dock-core/issues/28) which is fixed in version 3.5.1 and above. If updating to one of these versions does not help, please open a new issue.
 
 ### Apps are not matched to their launcher
 
-This can happen if the ID reported by an app does not match what is expected based on its metadata (.desktop file). This can be a bug in the app or mean that it is incorrectly installed. More recent versions of Cairo-Dock, especially the beta (3.5.99) include some heuristics to work this around. This can be worked around by editing the launcher, expanding the "Extra parameters" (hidden by default) and entering a value for the "Class of the program". Typically, clicking on "Grab" and then on one of the app's open windows will work. Please also report the issue here so that we can look into adding a workaround.
+This can happen if the ID reported by an app does not match what is expected based on its metadata (.desktop file). This can be a bug in the app or mean that it is incorrectly installed. More recent versions of Cairo-Dock (>=3.6.0) include some heuristics to improve identifying apps. This can be worked around by editing the launcher, expanding the "Extra parameters" (hidden by default) and entering a value for the "Class of the program". Typically, clicking on "Grab" and then on one of the app's open windows will work. Please also report the issue here so that we can look into adding a workaround.
 
 [[https://raw.githubusercontent.com/wiki/Cairo-Dock/cairo-dock-core/custom_class.png|alt=how to manually identify an app for a launcher]]
 
 ### No themes are available
 
-There has been a lot of theme packages contributed by users that help with customizing the look and feel of Cairo-Dock. These are however not distributed in the main repositories, but are downloaded on demand when you select the "Themes" panel among the settings. Recently, these were moved to a new location (actually to a Github repo [here](https://github.com/Cairo-Dock/glxdock-repository)) which will make older versions of Cairo-Dock not find them. You can fix this by upgrading to the newest version (Git master), or adding the following command line option:
+There has been a lot of theme packages contributed by users that help with customizing the look and feel of Cairo-Dock. These are however not distributed in the main repositories, but are downloaded on demand when you select the "Themes" panel among the settings. Recently, these were moved to a new location (actually to a Github repo [here](https://github.com/Cairo-Dock/glxdock-repository)) which will make older versions of Cairo-Dock not find them. You can fix this by upgrading to the newest version (3.6.0), or adding the following command line option:
 ```
 cairo-dock -S https://raw.githubusercontent.com/Cairo-Dock/glxdock-repository/refs/heads/main/themes
 ```
-This change will be backported to the stable version (3.5) soon as well.
+
 
 ### The weather applet is not working
 
-The previous provider for the weather applet is not available anymore, so it will not work on older versions. It was recently changed and should work again on the latest beta / rc (3.5.99 available from git). However, you need to manually supply your coordinates (right click on its icon, point to "weather" and select "Edit"; select the "Configuration" tab and there should be an entry for latitude and longitude). You can figure out your approximate location using any online map (e.g. on OpenStreetMap and Google Maps, it is displayed in the address bar as you move the map, with the latitude first). An option to select location directly will be added in a later version. Note that there is also a bug which causes the location to reset when you change themes; this will be fixed in a later version as well.
+The previous provider for the weather applet is not available anymore, so it will not work on older versions. It was recently changed and should work again on the latest release (3.6.0). However, you need to manually supply your coordinates (right click on its icon, point to "weather" and select "Edit"; select the "Configuration" tab and there should be an entry for latitude and longitude). You can figure out your approximate location using any online map (e.g. on OpenStreetMap and Google Maps, it is displayed in the address bar as you move the map, with the latitude first). An option to select location directly will be added in a later version. Note that there is also a bug which causes the location to reset when you change themes; this will be fixed in a later version as well.
 
 ### Compilation error due to undeclared identifiers
 
