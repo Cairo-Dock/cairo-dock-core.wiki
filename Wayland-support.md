@@ -1,6 +1,6 @@
 # Wayland support
 
-The beta version of Cairo-Dock (3.5.99) includes support for running on Wayland, under compositors that support the [layer shell](https://github.com/swaywm/wlr-protocols/blob/master/unstable/wlr-layer-shell-unstable-v1.xml) protocol. It has been tested with recent versions of [Wayfire](https://wayfire.org/), [labwc](https://labwc.github.io/), [KWin / KDE Plasma](https://invent.kde.org/plasma/kwin), [Cosmic](https://github.com/pop-os/cosmic-comp), [sway](https://swaywm.org/) and [Hyprland](https://hyprland.org/). Note that GNOME Shell / Mutter, including the default Ubuntu desktop, is unfortunately not supported.
+The latest version of Cairo-Dock (3.6.0) includes support for running on Wayland, under compositors that support the [layer shell](https://github.com/swaywm/wlr-protocols/blob/master/unstable/wlr-layer-shell-unstable-v1.xml) protocol. It has been tested with recent versions of [Wayfire](https://wayfire.org/), [labwc](https://labwc.github.io/), [KWin / KDE Plasma](https://invent.kde.org/plasma/kwin), [Cosmic](https://github.com/pop-os/cosmic-comp), [sway](https://swaywm.org/) and [Hyprland](https://hyprland.org/). Note that GNOME Shell / Mutter, including the default Ubuntu desktop, is unfortunately not supported.
 
 
 ## Requirements
