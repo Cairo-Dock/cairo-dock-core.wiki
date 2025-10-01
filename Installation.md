@@ -7,10 +7,13 @@ On Fedora, you can run:
 sudo yum install cairo-dock
 ```
 
-The latest stable version is 3.5.2. Most distributions still ship 3.4.1 -- the differences are minimal though (and distribution packages often include additional bug fixes), so it is fine to use this version unless you experience problems. For Ubuntu 22.04 and 24.04, the latest stable version is available in our PPA: <br>
+The latest stable version is 3.6.0, released on September 30, 2025, so it might take some time for distribution packages to be updated. For recent Ubuntu versions (22.04, 24.04, 25.04 and 25.10), the latest stable version is also available in our PPA: <br>
 https://launchpad.net/~cairo-dock-team/+archive/ubuntu/ppa
 
-The latest beta version is 3.5.99 which is available by compiling from source, from our [PPA](https://launchpad.net/~cairo-dock-team/+archive/ubuntu/weekly) (for Ubuntu 22.04 and 24.04) and already among the unstable / experimental packages in some distributions (e.g. [Fedora](https://koji.fedoraproject.org/koji/packageinfo?packageID=6187) or [Arch AUR](https://aur.archlinux.org/packages/cairo-dock-core-wayland-git)). The beta version could have new bugs, but also includes additional bugfixes, so it can be worth trying if you experience problems with the stable version.
+The latest development version is available by [compiling from source](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Compiling-from-source), or among the unstable / experimental packages in some distributions (e.g. [Fedora](https://koji.fedoraproject.org/koji/packageinfo?packageID=6187) or [Arch AUR](https://aur.archlinux.org/packages/cairo-dock-core-wayland-git)). For Ubuntu, it is also available in our PPA: <br>
+https://launchpad.net/~cairo-dock-team/+archive/weekly
+
+The development version could have new bugs, but also includes additional bugfixes, so it can be worth trying if you experience problems with the stable version.
 
 ## Requirements
 
@@ -18,6 +21,6 @@ Cairo-Dock currently runs on Linux under a variety of desktop environments based
 
 On X11, Cairo-Dock requires a composite manager, which is nowadays incorporated in most window managers. For certain lightweight WMs, running a standalone compositor is recommended, such as [xcompmgr](https://gitlab.freedesktop.org/xorg/app/xcompmgr/) or [picom](https://picom.app/).
 
-Running Cairo-Dock on Wayland is currently only supported in the beta version (3.5.99) and only on environments / compositors that support the [wlr-layer-shell protocol](https://wayland.app/protocols/wlr-layer-shell-unstable-v1) (see also [here](https://gitlab.freedesktop.org/wlroots/wlroots/-/wikis/Projects-which-use-wlroots) and [here](https://github.com/solarkraft/awesome-wlroots?tab=readme-ov-file#compositors) for possible candidates).
+Running Cairo-Dock on Wayland is currently only supported in the latest version (>= 3.6.0) and only on environments / compositors that support the [wlr-layer-shell protocol](https://wayland.app/protocols/wlr-layer-shell-unstable-v1) (see also [here](https://gitlab.freedesktop.org/wlroots/wlroots/-/wikis/Projects-which-use-wlroots) and [here](https://github.com/solarkraft/awesome-wlroots?tab=readme-ov-file#compositors) for possible candidates).
 
 Cairo-Dock can use OpenGL to improve performance and some effects. Typically any GPU (including integrated ones) should work that has decent Linux drivers, including most Intel, AMD and NVIDIA ones.
