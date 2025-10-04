@@ -62,7 +62,7 @@ X.Y.Z
 ```
 
 `X` is the major version, currently 3. For most of the project, this followed the version of GTK used, and will likely only be incremented when updating to GTK 4. `Y` is the "minor" version, but a new minor version typically includes a lot of changes and new features (so it could be treated like major versions actually :D). `Z` is the micro version which starts from 0 with each minor version and has the following meaning:
- - `0 <= Z < 90` are stable releases. Versions with `Z > 0` are intended to fix bugs found after a release without adding significant new functionality. It is advised to always update to the latest micro version as soon as possible.
+ - `0 <= Z < 90` are stable releases. Versions with `Z > 0` are intended to fix bugs found after a release without adding significant new functionality. It is advised to always update to the latest micro version as soon as possible. Stable releases (including bugfix releases that increment the micro version) are marked by git tags. Also, stable releases are maintained in a separate git branch; currently, the `3.6` branch corresponds to the latest release. This branch also contains bugfixes that have been backported, but may not have been incorporated to a micro release yet.
  - `90 <= Z` are development versions and typically include new features and potentially new bugs. If you package these, please indicate their beta / experimental status.
 
 Before version `3.5.99`, there was a strict requirement that the exact version of the core and plug-ins package should match (and plugins should be compiled with the same version of core that they will be run); i.e. you need to package and release core and plugins together.
@@ -72,7 +72,7 @@ Since version `3.5.99`, there is a separate ABI version that is defined when com
  - For development versions, ABI compatibility is only maintained for the same micro version.
 
 
-## 3. Compiling Cairo-Dock
+## Compiling Cairo-Dock
 
 See the [Compilation](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Compiling-from-source) page for more details.
 
