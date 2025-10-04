@@ -15,15 +15,16 @@ this will create two subdirectories, `cairo-dock-core` and `cairo-dock-plug-ins`
 git pull
 ```
 
-To switch to an older version (e.g. the latest stable version):
-```
-git checkout 3.6.0
-```
+### Selecting a version
 
-To switch back to the latest (likely beta / development) version:
-```
-git checkout master
-```
+For more information on the versioning scheme used by Cairo-Dock, see [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Packaging#versioning).
+
+You can select a version to compile by switching between git branches and tags. Typically, the following organization is used:
+ - The current development version is in the `master` branch; switch to this using: `git checkout master`. Code in this branch is expected to compile and run without immediate issues, but can have bugs.
+ - Releases are identified by a git tag. Currently, the latest release is 3.6.0; switch to it using `git checkout 3.6.0`.
+ - Stable releases live in their own branch identified by their major and minor version number. The latest stable release is in the `3.6` branch; switch to it using `git checkout 3.6`. This may contain commits beyond the latest tagged release that represent additional backports that have not yet been made part of a bugfix release. New tags (e.g. `3.6.1`) are added regularly.
+
+Both the core and plug-ins repositories follow these conventions. It is recommended to use the same version for both.
 
 ## Install the dependencies
 
