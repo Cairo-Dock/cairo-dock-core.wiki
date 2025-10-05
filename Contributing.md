@@ -26,6 +26,7 @@ Beyond everyday usage, if you are willing to invest some extra effort, it is rea
  - By default, Cairo-Dock will try to restart itself if it crashes. So a bug that results in a crash might manifest itself as just some strange behavior (the dock "blinks" for a moment, dialogs / menus disappear, settings or themes not applied). You can disable this by running Cairo-Dock from a terminal as `cairo-dock -T`, and confirm that what you see is indeed a crash
  - It is very helpful if you're able to compile the latest version (the [master](https://github.com/Cairo-Dock/cairo-dock-core/tree/master) branch on Github) and also any fix we might propose. However, even if you're not able to, reporting an issue is very useful -- we will hopefully be able to reproduce and fix it.
  - If the issue is a crash, it is helpful if you are able to run (possibly a debug build) in gdb and provide a stacktrace. You can find more information on how to do this on our [old wiki](http://wiki.glx-dock.org/?p=ddd) (I'm planning to move this info to the new wiki as well)
+ - If the issue could be a security vulnerability, you can report it confidentially via encrypted email. See the [security policy](https://github.com/Cairo-Dock/cairo-dock-core/blob/master/SECURITY.md) for more info.
 
 
 # Editing the Wiki
