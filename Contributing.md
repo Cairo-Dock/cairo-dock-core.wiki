@@ -29,3 +29,46 @@ Anyone should be able to edit content in this Wiki (but let us know if you have 
  - Were you able to run Cairo-Dock on a new Wayland compositor? Please consider adding the relevant information and a link to the [Wayland support](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Wayland-support) page
  - Did you encounter an issue that likely affects other users? Please consider adding some information and any workarounds to the [Troubleshooting](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Troubleshooting)
  - Do you have useful information to share with other Cairo-Dock users? Feel free to add it to the [Tips & tricks](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Tips-&-tricks) page (which is currently empty)
+
+
+# Translations
+
+Cairo-Dock already supports many languages, but coverage varies a lot -- you might see half of the UI in your native language and half in English. You can help by submitting new translations on our [Launchpad](https://translations.launchpad.net/cairo-dock) page. Typically, translations will be updated before each new stable release.
+
+
+# Themes
+
+Cairo-Dock comes with many user-contributed themes, currently available in a separate [repository](https://github.com/Cairo-Dock/glxdock-repository/tree/main/themes). You can help by testing existing themes, updating them (if you experience any issues), or suggesting new themes if you found a particularly nice way to use Cairo-Dock. To suggest a new or updated theme, please use our [Discussions](https://github.com/Cairo-Dock/cairo-dock-core/discussions) page or [issue tracker](https://github.com/Cairo-Dock/cairo-dock-core/issues).
+
+Please note that we can only accept contributions under a suitable open source license (GPL, CC, etc.).
+
+
+# Writing external plug-ins
+
+Even if you don't like coding in C, you can write plug-ins, using the powerful [DBus interface](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Writing-an-applet#writing-easily-an-applet-in-your-favorite-language-python-ruby-vala-mono-bash-etc) that allows plug-ins to be written in several languages, including Python. While a bit more limited than the [C API](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Writing-an-applet#write-a-full-featured-applet-in-c), many features can be achieved by just a couple of lines of code e.g. in Python.
+
+A collection of external plug-ins is available in a separate [repository](https://github.com/Cairo-Dock/cairo-dock-plug-ins-extras). These can be installed by simply downloading them and copying the folder of the specific plug-in under `~/.config/cairo-dock/third-party`). Note the plug-ins in this repository have not been updated for a long time and some may not work anymore. It is very helpful if you are able to test them, report any issues, and possibly suggest fixes.
+
+If none of the current plug-ins suits your needs, feel free to suggest plug-ins with new functionality! If it is potentially interesting for users, we'd be happy to include it in our repository (as long as you release it under a compatible open-source license, e.g. GPL, MIT, etc.).
+
+Note: plug-ins in the [extra](https://github.com/Cairo-Dock/cairo-dock-plug-ins-extras) repository are currently not easily discoverable as users need to separately download them. In a future release, we are planning to make it easier for users to install such plug-ins and also potentially package them. However, we would need more testing for this, so any feedback you are able to provide on the current plug-ins is very helpful!
+
+
+# Writing plug-ins in C
+
+Cairo-Dock comes with a wide selection of [plug-ins](https://github.com/Cairo-Dock/cairo-dock-plug-ins) that provide both essential and optional functionality. These are written in C using an API provided by Cairo-Dock, including a set of macros that cover common functionality. See [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Writing-an-applet#write-a-full-featured-applet-in-c) for some general information to get started.
+
+You can help out by:
+ - testing and reporting issues with existing plug-ins (some are maintained more regularly than others)
+ - stepping up to maintain a plug-in that you care about
+ - suggest new plug-ins to be included
+
+Feel free to use our [Discussions](https://github.com/Cairo-Dock/cairo-dock-core/discussions) page or [issue tracker](https://github.com/Cairo-Dock/cairo-dock-core/issues) to ask question about contributing to a plug-in.
+
+To keep things simple, we would ask to license your contributions included in our reporitory under GPLv3 (see below as well).
+
+## Desktop environment integration
+
+We aim to provide the tools for Cairo-Dock to integrate well into various desktop environments. Currently we provide "*-integration" plug-ins for [GNOME](https://github.com/Cairo-Dock/cairo-dock-plug-ins/tree/master/gnome-integration), [KDE](https://github.com/Cairo-Dock/cairo-dock-plug-ins/tree/master/kde-integration) and [xfce](https://github.com/Cairo-Dock/cairo-dock-plug-ins/tree/master/xfce-integration) -- what these do is provide DE-specific functions for opening settings, locking the screen, emptying the trash, logging out, etc. If you use another DE that could benefit from more specific integration, it would help a lot if you're able to provide this as a plug-in -- you can just start by copying code from one of the existing plug-ins and filling in the functions that matter. You'd probably also need a good way to detect your DE that might need some modifications in [core](https://github.com/Cairo-Dock/cairo-dock-core/blob/c1531948f7257d9d8c6a028cf744ae724575fa46/src/gldit/cairo-dock-file-manager.c#L692) as well. Just open an [issue](https://github.com/Cairo-Dock/cairo-dock-core/issues) to let us know what you need or a [PR](https://github.com/Cairo-Dock/cairo-dock-core/pulls) and we'd be happy to add it as needed.
+
+
