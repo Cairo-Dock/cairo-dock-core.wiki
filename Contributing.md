@@ -1,5 +1,12 @@
 There are many ways to contribute to Cairo-Dock, depending on your skills, interests and free time :)
 
+ - [Using and testing](#using-testing-and-reporting-issues)
+ - [Editing the Wiki](#editing-the-wiki)
+ - [Writing translations](#translations)
+ - [Creating themes](#themes)
+ - [Writing external plug-ins](#writing-external-plug-ins)
+ - [Writing plug-ins in C](#writing-plug-ins-in-c)
+ - [Contributing to core](#contributing-to-cairo-dock-core)
 
 # Using, testing and reporting issues
 
