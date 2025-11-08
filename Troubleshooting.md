@@ -42,6 +42,14 @@ On a recent version of Cairo-Dock (>= 3.6.0), many of this info is available by 
 
 This can happen if Cairo-Dock is started multiple times, maybe because multiple autostart methods are active. See [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Running#starting-cairo-dock-at-login) for common methods to start Cairo-Dock, and ensure that only one of them is used. Specifically, if using the desktop session provided with Cairo-Dock, then it should not be added to XDG or systemd autostart.
 
+If you are using one of the Cairo-Dock [desktop sessions](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Running#1-run-the-cairo-dock-desktop-session), this may happen after an update to the latest beta (3.6.90). This is likely caused by having Cairo-Dock as part of XDG-based autostart and also started by systemd. The fix is to either delete `~/.config/autostart/cairo-dock.desktop` (if you're not using Cairo-Dock in another session), or ensure that it contains the `X-GNOME-HiddenUnderSystemd=true` key. You can just replace it with the latest version, from `{prefix}/share/applications/cairo-dock.desktop` (with `{prefix}` being `/usr` if you installed from system packages, or likely `/usr/local` if you installed from source), e.g.
+
+```
+cp /usr/share/applications/cairo-dock.desktop ~/.config/autostart
+```
+
+
+
 ### Black background
 
 This is caused by the lack of compositioning on X11, see above.
