@@ -51,6 +51,13 @@ Suggested: ayatana-indicator3 libayatana-ido3 libical libpulse webkitgtk-3.0 aya
 Optional: fftw3
 ```
 
+Dependencies for the desktop session:
+```
+Required: gnome-session gnome-settings-daemon gnome-flashback
+Required (either one): compiz metacity
+Suggested: ayatana-indicators
+```
+
 On recent Debian / Ubuntu, these can be installed with the following command:
 ```
 sudo apt install cmake make pkg-config gcc gettext build-essential libglib2.0-dev libcairo2-dev librsvg2-dev libdbus-glib-1-dev libxml2-dev libxrender-dev libglu1-mesa-dev libpango1.0-dev libxxf86vm-dev libxtst-dev libxrandr-dev libx11-dev libcurl4-gnutls-dev libgtk-3-dev libdbusmenu-gtk3-dev libasound2-dev libgnome-menu-3-dev libetpan-dev libxklavier-dev libwebkit-dev libexif-dev libvte-2.90-dev libzeitgeist-dev libayatana-ido3-dev libayatana-indicator3-dev libsensors4-dev libupower-glib-dev wget curl extra-cmake-modules libwayland-bin libwayland-dev libegl-dev wayland-protocols valac python3 libgtk-layer-shell-dev libjson-c-dev
@@ -78,6 +85,7 @@ This will install Cairo-Dock and related data under `/usr/local` with all featur
 * `-DCMAKE_BUILD_TYPE=Debug` to compile with debug symbols
 * `-Denable-desktop-manager=[True/False]` whether to install files for a "desktop session" that can be selected from the login manager (uses X11, either Compiz or Metacity and components from gnome-session)
 * `-Denable-systemd-service=[True/False]` whether to install a Systemd service file (disabled by default) that can be used to auto-start Cairo-Dock
+* `-Dgnome-session-use-systemd=[True/False]` (only matters if `-Denable-desktop-manager=True` is also given); whether to install desktop sessions that are fully based on systemd; this is required if your system has gnome-session version 49 or newer and should work on version 40 or newer (will be autodetected if possible, but can be given as an explicit option); setting this to true implies `-Denable-systemd-service=True` as well
 * `-Denable-wayland-support=[True/False]` whether to enable Wayland support at all
 * `-Denable-wayland-protocols=[True/False]` whether to enable Wayland protocols such as [foreign-toplevel-management](https://wayland.app/protocols/wlr-foreign-toplevel-management-unstable-v1) that are required for the taskbar functionality
 * `-Denable-egl-support=[True/False]` whether to compile support for EGL (required for OpenGL on Wayland, can be used on X11)
