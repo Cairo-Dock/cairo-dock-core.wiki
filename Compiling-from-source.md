@@ -68,6 +68,11 @@ On OpenSUSE (Tumbleweed), you need the following packages:
 cmake gettext-tools pkg-config extra-cmake-modules glib2-devel cairo-devel librsvg-devel dbus-1-devel dbus-1-glib-devel libxml2-devel Mesa-libGL-devel Mesa-libGLU-devel libcurl-devel gtk3-devel libX11-devel libXtst-devel libXcomposite-devel libXrandr-devel libXrender-devel libXinerama-devel wayland-devel wayland-protocols-devel Mesa-libEGL-devel libwayland-egl-devel gtk-layer-shell-devel libjson-c-devel dbus-1-glib-devel Mesa-libGLU-devel libcurl-devel
 ```
 
+On Solus Linux, you can install dependencies with the following command:
+```
+sudo eopkg install system.devel libcairo-devel librsvg-devel libxml2-devel glib2-devel dbus-glib-devel alsa-lib-devel libetpan-devel libxklavier-devel libxrandr-devel libxxf86vm-devel upower-devel libexif-devel libvte-devel lm_sensors-devel libglu-devel curl-devel libgtk-layer-shell-devel extra-cmake-modules hyprwayland-scanner wayland-utils libical-devel zeitgeist-devel json-c-devel libdbusmenu-devel libayatana-indicator-devel libgnome-menus-devel libvala-devel pulseaudio-devel vala cyrus-sasl-devel
+```
+
 
 ## Compiling the core
 
