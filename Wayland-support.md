@@ -56,6 +56,38 @@ An unofficial "desktop session" based on Wayfire is also provided here: https://
 
 This requires either manually setting a position, or setting up a "window rule" if your compositor has such a functionality. See [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Tips-&-tricks#setting-desklet-positions) for setting this up on Wayfire
 
+## Supported compositors
+
+To be included here, at least the main features (positioning docks and taskbar, recalling hidden docks) should work; only additional features beyond these are listed below. Feel free to update or expand this section if you were able to test Cairo-Dock on a compositor not listed here. Note that all functionality requires at least the latest stable version of Cairo-Dock (3.6.0); where indicated, some functionality only works on the development versions.
+
+### Wayfire
+
+*Tested version*: 0.10.0 release and newer <br>
+*Extra features*: scale / overview, show desktop, expo (need to enable the "IPC protocol" Wayfire plugin), scale for grouped windows (need [this](https://github.com/dkondor/wayfire-scale-ipc) additional Wayfire plugin), keyboard shortcuts ("shortkeys"; only on 3.6.93 and newer), desktop session available [here](https://github.com/dkondor/cairo-dock-wayland-session)
+
+### KWin / KDE Plasma
+
+*Tested version*: 6.5.3 (but main features already work on KWin 5) <br>
+*Extra features*: scale / overview, show desktop, expo (need to enable the "Overview" effect in "System Settings"), scale for grouped windows, tracking window positions, hiding the dock on overlap with windows, tracking and switching virtual desktops / workspaces, tracking windows across workspaces, session integration (log out, shutdown, lock screen, etc.)
+
+### Cosmic
+
+*Tested version*: 0.1.0 (version in Arch Linux) <br>
+*Extra features*: tracking window positions, hiding the dock on overlap with windows, tracking and switching virtual desktops / workspaces, tracking windows across workspaces <br>
+*Limitation*: only one workspace group, tracking workspaces and windows will not work with multiple monitors
+
+### Labwc
+
+*Tested version*: 0.9.2 (but main features should work on older versions as well) <br>
+*Extra features*: tracking workspaces (but not window positions on them) <br>
+*Limitation*: only one workspace group
+
+### Others
+
+ - Hyprland: main features have worked for a long time, but have not tested on recent versions
+ - niri: see [here](https://github.com/Cairo-Dock/cairo-dock-core/issues/139#issuecomment-3395206451), main features work
+ - sway: main features have worked for a long time, but have not tested on recent versions
+
 
 ## Supporting other compositors
 
