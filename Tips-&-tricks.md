@@ -25,6 +25,15 @@ If you change your mind and decide you need the panel back, you can restore it:
 
 <img width="683" height="384" alt="Screenshot_20251108_131529" src="https://github.com/user-attachments/assets/f0277b96-8d17-4263-bb3f-42a1f386930a" />
 
+## Present a window group or all windows
+
+When you click on an icon that represents a group of windows (with a subdock), it is possible to trigger Wayfire's [scale](https://github.com/WayfireWM/wayfire/wiki/Configuration#scale) plugin to display an overview of all windows in this group. In Cairo-Dock's settings, this feature is enabled by selecting the "Present windows preview on click when several windows are grouped together" option in the "Taskbar" settings (only in advanced mode). Furthermore, several plug-ins (Switcher, Show desktop, etc.) allow triggering an overview of all windows or all desktops on click. To make this feature work, you need to enable the "Overview" effect for Plasma. You can do this by opening "System settings" (it's under the "System" menu), navigating to "Window management" -> "Desktop Effects" in the left pane, and making sure that "Overview" is enabled (it is on the bottom of the list):
+
+<img width="931" height="680" alt="Screenshot_20251214_152431" src="https://github.com/user-attachments/assets/58c73772-18ef-4864-8f02-6d77cf36f4d9" />
+
+
+
+
 # Wayfire
 
 ## Setting desklet positions
@@ -46,9 +55,16 @@ cd_desklet_sticky = on created if title contains "cairo-dock-desklet" then set s
 
 ## Present a window group on click
 
-When you click on an icon that represents a group of windows (with a subdock), it is possible to trigger Wayfire's [scale](https://github.com/WayfireWM/wayfire/wiki/Configuration#scale) plugin to display an overview of all windows in this group. In Cairo-Dock's settings, this feature is enabled by selecting the "Present windows preview on click when several windows are grouped together" option in the "Taskbar" settings (only in advanced mode). However, to make this feature work, you need to compile and install an additional plugin for Wayfire, currently available at https://github.com/dkondor/wayfire-scale-ipc (see the installation instructions there). After installing, you need to enable it in WCM ("Scale IPC addon"). Make sure to also enable the "IPC" plugin as that is also required to make this work.
+When you click on an icon that represents a group of windows (with a subdock), it is possible to trigger Wayfire's [scale](https://github.com/WayfireWM/wayfire/wiki/Configuration#scale) plugin to display an overview of all windows in this group. In Cairo-Dock's settings, this feature is enabled by selecting the "Present windows preview on click when several windows are grouped together" option in the "Taskbar" settings (only in advanced mode). However, to make this feature work, you need to compile and install an additional plugin for Wayfire, currently available at https://github.com/dkondor/wayfire-scale-ipc (see the installation instructions there). After installing, you need to enable it in WCM ("Scale IPC addon"). Make sure to also enable the "IPC protocol" plugin as that is also required to make this work.
 
 <img width="1001" height="609" alt="Screenshot_20251214_150956" src="https://github.com/user-attachments/assets/79ceebbb-25e8-4278-bce7-35c79336b18e" />
 
+## Keyboard shortcuts
+
+The latest development version of Cairo-Dock (3.6.93 and newer) supports setting up keyboard shortcuts to activate actions ("shortkeys"). For this to work, you need to enable the "IPC protocol" and "Command" plugins. You can verify that things work by opening Cairo-Dock's settings and navigating to the "Shortkeys" page. If things are set up properly, no warning will be displayed and items will be shown in green (and can be edited by double clicking on them). Note that you need to restart Cairo-Dock after enabling the Wayfire plugins. Of course, if you have set up a keyboard shortcut ("activator") in Wayfire with the same keys, it will take precedence.
+
+## Menu shortcut
+
+Wayfire supports setting a specific keyboard shortcut to pop up a desktop environment's menu. If enabled, Cairo-Dock will listen to this and open its main menu (from the GMenu plug-in). To use it, make sure that the "Wayfire Shell Protocol" option is enabled in WCM; you can also set the keybinding here.
 
 
