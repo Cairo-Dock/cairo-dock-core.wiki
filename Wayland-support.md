@@ -54,20 +54,7 @@ An unofficial "desktop session" based on Wayfire is also provided here: https://
 
 ### Positioning desklets
 
-This requires either manually setting a position, or setting up a "window rule" if your compositor has such a functionality. E.g. on Wayfire, you can use the [window-rules plugin](https://github.com/WayfireWM/wayfire/wiki/Configuration#window-rules) to set a default position for desklets and also to keep them on top (or below). E.g. to set a specific position for the "clock" plugin, add the following to the `[window-rules]` section of your `wayfire.ini` configuration:
-
-```
-cd_clock = on created if title is "cairo-dock-desklet-clock" then move 1100 40
-```
-
-Note: the window title of any desklet will start with "cairo-dock-desklet-" followed by the plugin name. This only set an initial position; you can still move the desklet to a new position by dragging it afterwards.
-
-To make all desklets appear always on top and sticky (appear on all workspaces), add the following:
-
-```
-cd_desklet_on_top = on created if title contains "cairo-dock-desklet" then set always_on_top
-cd_desklet_sticky = on created if title contains "cairo-dock-desklet" then set sticky
-```
+This requires either manually setting a position, or setting up a "window rule" if your compositor has such a functionality. See [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Tips-&-tricks#setting-desklet-positions) for setting this up on Wayfire
 
 
 ## Supporting other compositors
