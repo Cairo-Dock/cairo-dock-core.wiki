@@ -35,13 +35,13 @@ An unofficial "desktop session" based on Wayfire is also provided here: https://
  - Taskbar.
  - Hiding and recalling docks hidden or kept below.
  - HiDPI displays only with integer scale factors.
- - Wayfire-specific features: custom protocol for recalling the dock, [scale](https://github.com/dkondor/wayfire-scale-ipc) for "present windows", toggle menu feature.
+ - Wayfire-specific features: custom protocol for recalling the dock, [scale](https://github.com/dkondor/wayfire-scale-ipc) for "present windows", toggle menu feature, global keybindings ("shortkeys").
  - KWin-specific features: workspaces, detecting if windows overlap the dock, tracking window positions among workspaces
  - Labwc / Cosmic: basic support for workspaces (display and switching; only one "workspace group" supported, this can lead to problems with multiple monitors)
- - Cosmic: detecting if windows overlap the dock
+ - Cosmic: detecting if windows overlap the dock, tracking window positions on workspaces
 
 ## Known issues and limitations
- - It is not possible to set global keyboard shortcuts for actions.
+ - Global keyboard shortcuts for actions ("shortkeys"): only supported on Wayfire.
  - Subdocks disappear when an app is activated (this is a limitation of using xdg-popups; seems not the be an issue on KWin).
  - "Keep the dock below" option is buggy on older KWin (at least version 5.24). Works well on recent versions (tested on version 6.4.1).
  - Multi-monitor support is limited: docks can be placed only on a single screen.
