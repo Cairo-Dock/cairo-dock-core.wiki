@@ -27,6 +27,8 @@ Notes:
  - Several aspects of the desktop can be configured from the GNOME Settings app (available in the menu as "System Tools -> Preferences -> Settings" or from the terminal as `gnome-control-center`) and the GNOME Tweaks app ("Tweaks" in the menu or `gnome-tweaks` from a terminal)
  - If using Compiz, additional useful settings are available in the "CompizConfig Settings Manager" (available in "System Tools -> Preferences" or by running `ccsm` from terminal; might not be installed by default)
 
+**Important**: The session provided with the latest stable release of Cairo-Dock (3.6.2) only supports gnome-session versions up to 48. If you have gnome-session 49, or newer, you need to use the development version of Cairo-dock (3.6.91 or newer).
+
 ## 2. Set autostart from Cairo-Dock
 
 Alternatively, if using a custom session, start Cairo-Dock manually, right click on it anywhere, and select "Cairo-Dock -> Launch Cairo-Dock on startup" from the menu. This works using the XDG autostart specification, by placing a launcher under `~/.config/autostart` and should work on many desktop environments, but notably not everywhere. To undo this, simply delete `~/.config/autostart/cairo-dock.desktop`.
