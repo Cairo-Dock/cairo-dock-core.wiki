@@ -78,7 +78,7 @@ See the [Compilation](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Compili
 
 Note that typically you would want to ensure that all optional dependencies are present when compiling. Several features are "optional" in the sense that they will be automatically disabled by CMake if the required dependencies are not available. This can result in important functions missing (e.g. if `gtk-layer-shell` is not available at compilation, it will be disabled and the dock will be unusable on Wayland). It is recommended to look at the package build logs and check the summary that CMake prints after configuring the build. Ideally, all features should report as enabled.
 
-Note that the desktop session and the systemd unit file need to be explicitly enabled with the respective options (`enable-desktop-manager` and `enable-systemd-service`, see also [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Compiling-from-source#compiling-the-core)). If you are targeting a system with gnome-session version 49 or above, you may also need to give the `gnome-session-use-systemd` option if gnome-session is not actually installed on the machine running the compilation.
+Note that the desktop session and the systemd unit file need to be explicitly enabled with the respective options (`enable-desktop-manager` and `enable-systemd-service`, see also [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Compiling-from-source#compiling-the-core)). If you are targeting a system with gnome-session version 49 or above, you need to use a recent development version (3.6.91 or newer) and you may also need to give the `gnome-session-use-systemd` option if gnome-session is not actually installed on the machine running the compilation.
 
 
 
