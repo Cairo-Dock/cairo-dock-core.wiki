@@ -62,18 +62,35 @@ To be included here, at least the main features (positioning docks and taskbar, 
 
 ### Wayfire
 
-*Tested version*: 0.10.0 release and newer <br>
-*Extra features*: scale / overview, show desktop, expo (need to enable the "IPC protocol" Wayfire plugin), scale for grouped windows (need [this](https://github.com/dkondor/wayfire-scale-ipc) additional Wayfire plugin), keyboard shortcuts ("shortkeys"; only on 3.6.93 and newer), desktop session available [here](https://github.com/dkondor/cairo-dock-wayland-session)
+*Tested version*: 0.10.0 release and newer, main features work on older versions as well <br>
+*Extra features*:
+ - scale / overview, show desktop, expo (need to enable the "IPC protocol" Wayfire plugin)
+ - scale for grouped windows (need [this](https://github.com/dkondor/wayfire-scale-ipc) additional Wayfire plugin)
+ - keyboard shortcuts ("shortkeys"; only on 3.6.93 and newer)
+ - additional windows states (sticky and always on top; only on 3.6.95 and newer; see [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Tips-&-tricks#additional-window-states) on how to enable it)
+ - hiding the dock on overlap with windows (only on 3.6.95 and newer; needs the following Wayfire plugins: "IPC", "Window Rules IPC Interface")
+ - desktop session available [here](https://github.com/dkondor/cairo-dock-wayland-session)
 
 ### KWin / KDE Plasma
 
 *Tested version*: 6.5.3 (but main features already work on KWin 5) <br>
-*Extra features*: scale / overview, show desktop, expo (need to enable the "Overview" effect in "System Settings"), scale for grouped windows, tracking window positions, hiding the dock on overlap with windows, tracking and switching virtual desktops / workspaces, tracking windows across workspaces, session integration (log out, shutdown, lock screen, etc.)
+*Extra features*:
+ - scale / overview, show desktop, expo (need to enable the "Overview" effect in "System Settings")
+ - scale for grouped windows
+ - tracking window positions
+ - hiding the dock on overlap with windows
+ - tracking and switching virtual desktops / workspaces
+ - tracking windows across workspaces
+ - session integration (log out, shutdown, lock screen, etc.)
 
 ### Cosmic
 
 *Tested version*: 0.1.0 (version in Arch Linux) <br>
-*Extra features*: tracking window positions, hiding the dock on overlap with windows, tracking and switching virtual desktops / workspaces, tracking windows across workspaces <br>
+*Extra features*:
+ - tracking window positions
+ - hiding the dock on overlap with windows
+ - tracking and switching virtual desktops / workspaces
+ - tracking windows across workspaces <br>
 *Limitation*: only one workspace group, tracking workspaces and windows will not work with multiple monitors
 
 ### Labwc
@@ -85,7 +102,7 @@ To be included here, at least the main features (positioning docks and taskbar, 
 ### Others
 
  - Hyprland: main features have worked for a long time, but have not tested on recent versions
- - niri: see [here](https://github.com/Cairo-Dock/cairo-dock-core/issues/139#issuecomment-3395206451), main features work
+ - niri: see [here](https://github.com/Cairo-Dock/cairo-dock-core/issues/139#issuecomment-3395206451), main features work, [Overview](https://yalter.github.io/niri/Overview.html) can be activated via IPC
  - sway: main features have worked for a long time, but have not tested on recent versions
 
 
