@@ -91,7 +91,7 @@ Finding the correct icon for some apps to show in the dock can be difficult. Thi
 
 [[https://raw.githubusercontent.com/wiki/Cairo-Dock/cairo-dock-core/custom_icon.png|alt=How to set a custom icon for an app]]
 
-### Wrong or icon for a launcher
+### Wrong or no icon for a launcher
 
 If a launcher does not display a correct icon, or behaves strangely (especially after an update), it is recommended to remove it and recreate it by dragging it to the dock from the menu ("Applications Menu" plugin). If it still displays the wrong icon, you might need to manually set it (select "Edit" from the launcher's right click menu and use the "Image's name or path" setting).
 
@@ -113,6 +113,10 @@ This is likely [#28](https://github.com/Cairo-Dock/cairo-dock-core/issues/28) wh
 This can happen if the ID reported by an app does not match what is expected based on its metadata (.desktop file). This can be a bug in the app or mean that it is incorrectly installed. More recent versions of Cairo-Dock (>=3.6.0) include some heuristics to improve identifying apps. This can be worked around by editing the launcher, expanding the "Extra parameters" (hidden by default) and entering a value for the "Class of the program". Typically, clicking on "Grab" and then on one of the app's open windows will work. Please also report the issue here so that we can look into adding a workaround.
 
 [[https://raw.githubusercontent.com/wiki/Cairo-Dock/cairo-dock-core/custom_class.png|alt=how to manually identify an app for a launcher]]
+
+### Apps are not matched to their launcher and no icons on Wayfire
+
+Wayfire has a setting for how app-ids are reported to clients. This is available under the "Workarounds" tab in WCM as "Application ID mode" (or as `app_id_mode` in the `[workarounds]` section of the config file). On older versions of Cairo-Dock (< 3.6.95), you need to set this to "Stock", otherwise identifying apps will not work. On recent versions (>= 3.6.95), it is not required and setting it to "Full" is recommended, see also [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Tips-&-tricks#additional-window-states).
 
 ### No themes are available
 
@@ -186,6 +190,5 @@ If any of these workarounds are necessary, please open a new issue and include t
 Some apps have "complicated" launchers that we currently cannot parse correctly. This is rare, but a prominent example is Zotero: if you follow their [installation instructions for Linux](https://www.zotero.org/support/installation), you will be able to add a launcher, but it will not be possible to actually launch it. Currently, the only workaround is to manually edit the launcher and specify the command to run: right click on the launcher, point to the item with the app's name, and select "Edit" from the submenu. Enter to command in the "Command to launch on click" field. In the specific case of Zotero, you will need to input the full path to the `zotero` executable (the same location where you symlinked the `zotero.desktop` file if you followed their installation guide).
 
 <img width="1020" height="664" alt="zotero" src="https://github.com/user-attachments/assets/ea0ee99f-8bcb-4ce3-9caa-7e249b789b6b" />
-
 
 
