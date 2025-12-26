@@ -27,7 +27,7 @@ If you change your mind and decide you need the panel back, you can restore it:
 
 ## Present a window group or all windows
 
-When you click on an icon that represents a group of windows (with a subdock), it is possible to trigger Wayfire's [scale](https://github.com/WayfireWM/wayfire/wiki/Configuration#scale) plugin to display an overview of all windows in this group. In Cairo-Dock's settings, this feature is enabled by selecting the "Present windows preview on click when several windows are grouped together" option in the "Taskbar" settings (only in advanced mode). Furthermore, several plug-ins (Switcher, Show desktop, etc.) allow triggering an overview of all windows or all desktops on click. To make this feature work, you need to enable the "Overview" effect for Plasma. You can do this by opening "System settings" (it's under the "System" menu), navigating to "Window management" -> "Desktop Effects" in the left pane, and making sure that "Overview" is enabled (it is on the bottom of the list):
+When you click on an icon that represents a group of windows (with a subdock), it is possible to trigger the "Overview" effect to display an overview of all windows in this group. In Cairo-Dock's settings, this feature is enabled by selecting the "Present windows preview on click when several windows are grouped together" option in the "Taskbar" settings (only in advanced mode). Furthermore, several plug-ins (Switcher, Show desktop, etc.) allow triggering an overview of all windows or all desktops on click. To make this feature work, you need to enable the "Overview" effect for Plasma. You can do this by opening "System settings" (it's under the "System" menu), navigating to "Window management" -> "Desktop Effects" in the left pane, and making sure that "Overview" is enabled (it is on the bottom of the list):
 
 <img width="931" height="680" alt="Screenshot_20251214_152431" src="https://github.com/user-attachments/assets/58c73772-18ef-4864-8f02-6d77cf36f4d9" />
 
@@ -66,5 +66,27 @@ The latest development version of Cairo-Dock (3.6.93 and newer) supports setting
 ## Menu shortcut
 
 Wayfire supports setting a specific keyboard shortcut to pop up a desktop environment's menu. If enabled, Cairo-Dock will listen to this and open its main menu (from the GMenu plug-in). To use it, make sure that the "Wayfire Shell Protocol" option is enabled in WCM; you can also set the keybinding here.
+
+
+# General
+
+## Separate groups for the windows of the same app
+
+See also https://github.com/Cairo-Dock/cairo-dock-core/issues/220
+
+If you have many windows open from the same app (e.g. a terminal), you may want to group them logically based on some criteria. This can be partly achieved on Cairo-Dock. **Note**: you need the following to make this work:
+ - a recent version of Cairo-Dock: stable version 3.6.2 or above; development version with https://github.com/Cairo-Dock/cairo-dock-core/pull/221 merged
+ - An app that supports changing its "class" or "app-id" with a command line argument (e.g. many terminal emulators allow this, however, sometimes only on X11)
+ - You need to create a custom launcher for each group (right click menu -> Cairo-Dock -> Add -> Custom launcher; dragging a launcher from the menu or creating it from a running app will not work)
+
+To create a launcher for a specific group, you need to:
+1. Create a custom launcher
+2. Optionally, select a custom icon so that it can be easily identified
+3. Manually enter the command with the correct command line arguments to set a custom "class". E.g. for LXTerminal, use the following:<br>
+```lxterminal --class myclass1 --no-remote```
+4. Expand the "Extra parameters" pane and enter the same class name into the "Class of the program" entry (e.g. `myclass1` in this case)
+
+
+
 
 
