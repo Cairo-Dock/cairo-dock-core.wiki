@@ -67,6 +67,13 @@ The latest development version of Cairo-Dock (3.6.93 and newer) supports setting
 
 Wayfire supports setting a specific keyboard shortcut to pop up a desktop environment's menu. If enabled, Cairo-Dock will listen to this and open its main menu (from the GMenu plug-in). To use it, make sure that the "Wayfire Shell Protocol" option is enabled in WCM; you can also set the keybinding here.
 
+## Additional window states
+
+Recent development versions of Cairo-Dock (3.6.95 or newer) support setting additional window states: sticky (window is shown on all workspaces) and always on top using Wayfire's IPC protocol. For this to work, you need to set the following in Wayfire's configuration:
+ - Enable the following plugins: "Window Rules IPC Interface", "Window rules", "WM Actions", "IPC protocol" (label in WCM; if editing the config file directly, use: `ipc-rules wm-actions ipc window-rules`)
+ - Under "Workarounds", set "Application ID mode" to "Full" (`app_id_mode = full` under `[workarounds]` in the config file)
+
+You will need to restart Cairo-Dock after setting these.
 
 # General
 
