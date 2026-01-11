@@ -187,8 +187,17 @@ If any of these workarounds are necessary, please open a new issue and include t
 
 ### Launching some apps still fails (e.g. Zotero)
 
-Some apps have "complicated" launchers that we currently cannot parse correctly. This is rare, but a prominent example is Zotero: if you follow their [installation instructions for Linux](https://www.zotero.org/support/installation), you will be able to add a launcher, but it will not be possible to actually launch it. Currently, the only workaround is to manually edit the launcher and specify the command to run: right click on the launcher, point to the item with the app's name, and select "Edit" from the submenu. Enter to command in the "Command to launch on click" field. In the specific case of Zotero, you will need to input the full path to the `zotero` executable (the same location where you symlinked the `zotero.desktop` file if you followed their installation guide).
+Some apps have "complicated" launchers that we currently cannot parse correctly. This is rare, but a prominent example used to be Zotero if installed according to their [instructions for Linux](https://www.zotero.org/support/installation). The problem for Zotero is fixed in the latest development version (3.6.97 and newer), but other apps using even more complicated commands may still run into problems. In these cases, please open a new issue.
+
+For older Cairo-Dock versions, the workaround to run Zotero is to manually edit the launcher and specify the command to run: right click on the launcher, point to the item with the app's name, and select "Edit" from the submenu. Enter to command in the "Command to launch on click" field. In the specific case of Zotero, you will need to input the full path to the `zotero` executable (the same location where you symlinked the `zotero.desktop` file if you followed their installation guide).
 
 <img width="1020" height="664" alt="zotero" src="https://github.com/user-attachments/assets/ea0ee99f-8bcb-4ce3-9caa-7e249b789b6b" />
+
+### Launchers with custom commands not working
+
+See also [here](https://github.com/Cairo-Dock/cairo-dock-core/issues/218) -- running shell commands was disabled for version 3.6.0 - 3.6.1. The issue is fixed in version 3.6.2 and the development version (3.6.96 and newer). You may still run into problems when using shell variables that are interpreted by systemd (if enabled) and not passed to the shell; this is fixed in the development version (3.6.97 and newer, see [here](https://github.com/Cairo-Dock/cairo-dock-core/pull/235)) and a backport to the stable release is being considered. A workaround is to disable integration with systemd (`--disable-systemd`).
+
+
+
 
 
