@@ -93,6 +93,20 @@ To create a launcher for a specific group, you need to:
 ```lxterminal --class myclass1 --no-remote```
 4. Expand the "Extra parameters" pane and enter the same class name into the "Class of the program" entry (e.g. `myclass1` in this case)
 
+## Changing the size of the dock
+
+Generally, the dock adjusts to the icon size. You can set this:
+ - in "Simple mode": on the "Configuration" -> "Appearance" tab, there is an "Icons size" setting (a couple of predefined options)
+ - in "Advanced mode": on the "Icons" page ("Icons" tab), you can set a numeric value for icon size
+Other elements of the view should adjust to this setting.
+
+Additionally, you can set (in "Advanced mode"):
+ - Overall font size: "Style" -> "Font"
+ - Individual font settings for dialogs, menus and captions under the respective settings pages
+ - Note: font size in menus is affected by the system-wide font scaling setting that you can set in the GNOME Tweaks app
+
+If the above settings do not work out well, there is also an option to scale the dock's size by a given factor (compared to the default). This is available on the "System" page as the "UI scaling factor" setting. You have to option to selectively apply this setting based on the display server (X11 or Wayland) to work around issues where the dock appears in different size.
+
 
 
 
