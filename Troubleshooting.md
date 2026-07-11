@@ -62,6 +62,10 @@ If Cairo-Dock shows up in an unexpected position, this is most likely the conseq
 
 Support for HiDPI screens is available in the latest stable version (>= 3.6.0), so please report a new issue if this still happens.
 
+### Still the dock is too small or too large
+
+See [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Tips-&-tricks#changing-the-size-of-the-dock) for the options to change size of icons, text, etc. Specifically as a workaround for HiDPI cases, you can also manually set a scaling factor in the settings, on the "System" page in "Advanced mode".
+
 ### Cairo-Dock cannot start due to "undefined symbol" error
 
 When trying to run the dock from a terminal the following (or a similar) message is displayed and it does not start:
@@ -197,7 +201,8 @@ For older Cairo-Dock versions, the workaround to run Zotero is to manually edit 
 
 See also [here](https://github.com/Cairo-Dock/cairo-dock-core/issues/218) -- running shell commands was disabled for version 3.6.0 - 3.6.1. The issue is fixed in version 3.6.2 and the development version (3.6.96 and newer). You may still run into problems when using shell variables that are interpreted by systemd (if enabled) and not passed to the shell; this is fixed in the development version (3.6.97 and newer, see [here](https://github.com/Cairo-Dock/cairo-dock-core/pull/235)) and a backport to the stable release is being considered. A workaround is to disable integration with systemd (`--disable-systemd`).
 
+### Thumbnails for minimized icons do not display properly
 
-
+This feature is only supported on X11. However, even on X11, it can happen that the thumbnail for some apps displays as a black rectangle. This issue was fixed in the latest development version, after commit [32bdab5](https://github.com/Cairo-Dock/cairo-dock-core/commit/32bdab5b2076ce0cec1d26cb38ea2878cd9e0281) (but the fix requires the dock to run in OpenGL mode).
 
 
