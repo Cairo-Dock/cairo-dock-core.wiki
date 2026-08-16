@@ -48,7 +48,7 @@ If you are using one of the Cairo-Dock [desktop sessions](https://github.com/Cai
 cp /usr/share/applications/cairo-dock.desktop ~/.config/autostart
 ```
 
-The latest development version (3.6.97 and newer) will try to detect if Cairo-Dock is running and refuse to start a second instance. While this avoids the above issue, but can also result in a problematic config going unnoticed (e.g. systemd will report the corresponding unit as "failed"); you might want to verify what method you are using to start Cairo-Dock in this case. Note: to start a second instance of Cairo-Dock (e.g. for testing or debugging), you can use the `-I` command line argument.
+The latest development version (3.6.97 and newer) will try to detect if Cairo-Dock is running and refuse to start a second instance. This avoids the above issue, but can also result in a problematic config going unnoticed (e.g. systemd will report the corresponding unit as "failed"); you might want to verify what method you are using to start Cairo-Dock in this case. Note: to start a second instance of Cairo-Dock (e.g. for testing or debugging), you can use the `-I` command line argument.
 
 
 ### Black background
