@@ -9,7 +9,7 @@ echo $XDG_SESSION_TYPE
 
 ### OpenGL vs Cairo
 
-Typically OpenGL is supported on most hardware from the past 10-15 years. Still, if you experience issues, especially glitches with rendering, it is worth trying to run the dock in a Cairo-only mode. This can be achieved by running Cairo-Dock from the terminal with the `-c` flag:
+Typically OpenGL is supported on most hardware from the past 15-20 years. Still, if you experience issues, especially glitches with rendering, it is worth trying to run the dock in a Cairo-only mode. This can be achieved by running Cairo-Dock from the terminal with the `-c` flag:
 ```
 cairo-dock -c
 ```
@@ -48,6 +48,7 @@ If you are using one of the Cairo-Dock [desktop sessions](https://github.com/Cai
 cp /usr/share/applications/cairo-dock.desktop ~/.config/autostart
 ```
 
+The latest development version (3.6.97 and newer) will try to detect if Cairo-Dock is running and refuse to start a second instance. While this avoids the above issue, but can also result in a problematic config going unnoticed (e.g. systemd will report the corresponding unit as "failed"); you might want to verify what method you are using to start Cairo-Dock in this case. Note: to start a second instance of Cairo-Dock (e.g. for testing or debugging), you can use the `-I` command line argument.
 
 
 ### Black background
@@ -57,6 +58,12 @@ This is caused by the lack of compositioning on X11, see above.
 ### Wrong / random position
 
 If Cairo-Dock shows up in an unexpected position, this is most likely the consequence of running it on an unsupported Wayland compositor (or running an unsupported version). See [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Wayland-support) for more info. On X11, the dock can be freely moved by ALT + drag with the left mouse button, and the position should be remembered. On older versions (< 3.6.0) this can also happen on HiDPI screen (if a > 1 scale factor is used).
+
+### Wrong monitor
+
+Cairo-Dock has had several issues related to multi-monitor support that could result in it showing up on the wrong monitor, see e.g. [#255](https://github.com/Cairo-Dock/cairo-dock-core/issues/255) or [#245](https://github.com/Cairo-Dock/cairo-dock-core/issues/245). Many of these issues have been fixed in the latest development version (>= 3.6.102); in most cases, Cairo-Dock should now follow the monitor selection in its config GUI correctly.
+
+However, some issues could still happen, especially if you alternate using Cairo-Dock under different desktop environments (as the same monitor might be reported under different name unfortunately). Also, there is still a limitation that you can only select one specific monitor as preferred (so e.g. if you have multiple external monitors, you cannot set them all as preferred). If monitor selection still does not work on your setup, please report it as a new issue, so that we can look into it more specifically.
 
 ### Too small or blurry icons / text
 
@@ -167,7 +174,8 @@ warning :  (src/gldit/cairo-dock-module-manager.c:gldi_module_new_from_so_file:2
 Or messages about "symbols not found".
 
 This typically results in the dock being almost unusable (things look weird, missing functionality, etc.), and is caused by an incomplete installation: plug-ins are either not installed, installed in a location where they cannot be found or an incompatible version of them is installed. How to fix this depends on how you installed Cairo-Dock:
- - If you installed Cairo-Dock with your [package manager](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Installation): check if any updates are available for the plug-ins as well (e.g. `sudo apt update` followed by `sudo apt upgrade` on Debian / Ubuntu). If using our [weekly PPA](https://launchpad.net/~cairo-dock-team/+archive/ubuntu/weekly), it is possible that the core and plug-ins packages will go out of sync for a short time (since they are built and published automatically); this will typically resolve itself in a couple of hours, after which you can update. If the problem persist, please report a bug here.
+ - If you are using [weekly PPA](https://launchpad.net/~cairo-dock-team/+archive/ubuntu/weekly), it is possible that the core and plug-ins packages will go out of sync for a short time (since they are built and published automatically); this will typically resolve itself in a couple of hours, after which you can update. Normally, updates will be blocked in this period, so you should not end up in a situation like this; however, it can happen that dependencies are not marked properly by mistake, or that `apt` decides to remove the plugins instead of holding off the update. In these cases, reinstalling Cairo-Dock after the updated packages have been published should resolve the issue. If the problem persist, please report a bug here.
+ - If you installed Cairo-Dock with your [package manager](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Installation): check if any updates are available for the plug-ins as well (e.g. `sudo apt update` followed by `sudo apt upgrade` on Debian / Ubuntu). If this does not fix the problem, please report a bug to your distribution or the maintainer of the packages you are using (as they would need to rebuild the plugins packages).
  - If you built Cairo-Dock [from source](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Compiling-from-source): to get a functioning dock, you need to build and install both the [core](https://github.com/Cairo-Dock/cairo-dock-core) and the [plug-ins](https://github.com/Cairo-Dock/cairo-dock-plug-ins) packages. If you already installed the plug-ins, you may need to recompile and reinstall them after an update to core (run `make` and `sudo make install` in the build directory). You may also need to update them first (`git pull`). In rare cases, it is possible to end up with multiple versions of Cairo-Dock and / or the plug-ins being installed, or an installation in the wrong place (this can especially happen if using a custom prefix, or having a version installed from your package manager). When configuring the plug-ins with `cmake`, it is best to explicitly give the prefix where the core is installed with the `-DCMAKE_PREFIX_PATH=[prefix]` argument.
 
 
@@ -203,6 +211,6 @@ See also [here](https://github.com/Cairo-Dock/cairo-dock-core/issues/218) -- run
 
 ### Thumbnails for minimized icons do not display properly
 
-This feature is only supported on X11. However, even on X11, it can happen that the thumbnail for some apps displays as a black rectangle. This issue was fixed in the latest development version, after commit [32bdab5](https://github.com/Cairo-Dock/cairo-dock-core/commit/32bdab5b2076ce0cec1d26cb38ea2878cd9e0281) (but the fix requires the dock to run in OpenGL mode).
+This feature is only supported on X11. However, even on X11, it can happen that the thumbnail for some apps displays as a black rectangle. This issue was fixed in the latest development version (>=3.6.101), but only if the dock is running in OpenGL mode.
 
 
