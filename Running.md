@@ -12,6 +12,11 @@ cairo-dock -o # to use the OpenGL backend
 cairo-dock -A # to ask again which backend to use
 ```
 
+Note: recent versions of Cairo-Dock (3.6.97 or newer) will refuse to start if another instance is already running (as you typically will not want to run multiple instances). If you cannot start Cairo-Dock, you may want to check whether it's already running and it is [hidden](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Troubleshooting#the-dock-disappeared) for some reason. If you insist on running a second instance, you can use the `-I` command line option for it:
+```
+cairo-dock -I
+```
+
 # Starting Cairo-Dock at login
 
 There are several ways to automatically start Cairo-Dock when you log in to a desktop session. Which one works best will depend on the desktop environment you're using.
