@@ -89,9 +89,9 @@ cd ../..
 
 This will install Cairo-Dock and related data under `/usr/local` with all features (if available). Some useful options:
 * `-DCMAKE_BUILD_TYPE=Debug` to compile with debug symbols
-* `-Denable-desktop-manager=[True/False]` whether to install files for a "desktop session" that can be selected from the login manager (uses X11, either Compiz or Metacity and components from gnome-session)
+* `-Denable-desktop-manager=[True/False]` whether to install files for a "desktop session" that can be selected from the login manager (uses X11, either Compiz or Metacity and components from gnome-session); requires gnome-session, version < 50 (later versions do not support X11 anymore)
 * `-Denable-systemd-service=[True/False]` whether to install a Systemd service file (disabled by default) that can be used to auto-start Cairo-Dock
-* `-Dgnome-session-use-systemd=[True/False]` (only matters if `-Denable-desktop-manager=True` is also given); whether to install desktop sessions that are fully based on systemd; this is required if your system has gnome-session version 49 or newer and should work on version 40 or newer (will be autodetected if possible, but can be given as an explicit option); setting this to true implies `-Denable-systemd-service=True` as well
+* `-Dgnome-session-use-systemd=[True/False]` (only matters if `-Denable-desktop-manager=True` is also given); whether to install desktop sessions that are fully based on systemd; this is required if your system has gnome-session version 49 and should work on version 40 or newer (will be autodetected if possible, but can be given as an explicit option); setting this to true implies `-Denable-systemd-service=True` as well
 * `-Denable-wayland-support=[True/False]` whether to enable Wayland support at all
 * `-Denable-wayland-protocols=[True/False]` whether to enable Wayland protocols such as [foreign-toplevel-management](https://wayland.app/protocols/wlr-foreign-toplevel-management-unstable-v1) that are required for the taskbar functionality
 * `-Denable-egl-support=[True/False]` whether to compile support for EGL (required for OpenGL on Wayland, can be used on X11)
