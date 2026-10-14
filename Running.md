@@ -23,6 +23,8 @@ There are several ways to automatically start Cairo-Dock when you log in to a de
 
 ## 1. Run the Cairo-Dock desktop session
 
+**Important**: The sessions provided with Cairo-Dock only support gnome-session versions up to 49. If you have a newer version (e.g. Ubuntu 26.04, Debian testing, Arch, etc.), then this option is not available anymore. You will need to start a different desktop environment first, and start Cairo-Dock manually, or via the autostart mechanisms (see below). If you prefer X11, Cairo-Dock works well in the Cinnamon, MATE or Xfce environments. Note: gnome-session version 49 is only supported in the development version of Cairo-dock (3.6.91 or newer).
+
 This is the recommended method unless you prefer to run a specific desktop environment / window manager. At the login screen, select one of the "GNOME/Cairo-Dock" sessions to run (there is typically an "options" or similar menu to do so). This will start a custom desktop session that includes the necessary components to provide a nice desktop experience, with Cairo-Dock taking the role of the main panel / dock. This is based on `gnome-session` and includes many GNOME components. It uses X11 as the display backend and either the Compiz (recommended) or Metacity window managers.
 
 Notes:
@@ -32,15 +34,14 @@ Notes:
  - Several aspects of the desktop can be configured from the GNOME Settings app (available in the menu as "System Tools -> Preferences -> Settings" or from the terminal as `gnome-control-center`) and the GNOME Tweaks app ("Tweaks" in the menu or `gnome-tweaks` from a terminal)
  - If using Compiz, additional useful settings are available in the "CompizConfig Settings Manager" (available in "System Tools -> Preferences" or by running `ccsm` from terminal; might not be installed by default)
 
-**Important**: The session provided with the latest stable release of Cairo-Dock (3.6.2) only supports gnome-session versions up to 48. If you have gnome-session 49, or newer, you need to use the development version of Cairo-dock (3.6.91 or newer).
 
 ## 2. Set autostart from Cairo-Dock
 
-Alternatively, if using a custom session, start Cairo-Dock manually, right click on it anywhere, and select "Cairo-Dock -> Launch Cairo-Dock on startup" from the menu. This works using the XDG autostart specification, by placing a launcher under `~/.config/autostart` and should work on many desktop environments, but notably not everywhere. To undo this, simply delete `~/.config/autostart/cairo-dock.desktop`.
+Just start Cairo-Dock manually, right click on it anywhere, and select "Cairo-Dock -> Launch Cairo-Dock on startup" from the menu. This works using the XDG autostart specification, by placing a launcher under `~/.config/autostart` and should work on many desktop environments, but notably not everywhere. To undo this, simply delete `~/.config/autostart/cairo-dock.desktop`.
 
 ## 3. Setup with systemd
 
-This works only for recent Cairo-Dock versions (3.5.99 or above) and requires the DBus plugin to be enabled. As an alternative to the above, if your distribution uses [systemd](https://systemd.io/), you can set up Cairo-Dock to automatically start with any graphical login. Run the following from a terminal:
+This works only for recent Cairo-Dock versions (3.5.99 or above). As an alternative to the above, if your distribution uses [systemd](https://systemd.io/), you can set up Cairo-Dock to automatically start with any graphical login. Run the following from a terminal:
 ```
 systemctl --user enable cairo-dock.service
 ```
