@@ -213,4 +213,8 @@ See also [here](https://github.com/Cairo-Dock/cairo-dock-core/issues/218) -- run
 
 This feature is only supported on X11. However, even on X11, it can happen that the thumbnail for some apps displays as a black rectangle. This issue was fixed in the latest development version (>=3.6.101), but only if the dock is running in OpenGL mode.
 
+### Desktop session cannot start or unavailable
+
+The X11 desktop sessions that come with Cairo-Dock ("GNOME/Cairo-Dock" in the login menu) rely on gnome-session, and are not compatible with versions 50 and above. If the session stops working after an update, this can be the reason. Currently, the only solution is to switch to another desktop environment, such as Cinnamon, MATE, KDE / Plasma, Xfce, and start Cairo-Dock from there, see: https://github.com/Cairo-Dock/cairo-dock-core/wiki/Running#2-set-autostart-from-cairo-dock or https://github.com/Cairo-Dock/cairo-dock-core/wiki/Running#4-environment-specific-setup . Alternatively, you may want to try our Wayfire-based session (still under development) available from here: https://github.com/dkondor/cairo-dock-wayland-session
+
 
