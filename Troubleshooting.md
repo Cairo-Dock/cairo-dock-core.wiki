@@ -82,7 +82,8 @@ When trying to run the dock from a terminal the following (or a similar) message
 This is typically caused by having multiple versions of Cairo-Dock installed and the shared libraries of one being picked up when trying to start it. To solve it:
  - if you installed Cairo-Dock via your package manager (or from the PPA), it is recommended to remove it and reinstall
  - if installing from source, you might need to set the `LD_LIBRARY_PATH` environment variable to contain the "lib" directory under the installation prefix (this should not be necessary for the latest beta anymore)
- - in some cases, you might need to run `sudo ldconfig` after installing / updating from source
+ - in some cases, you might need to run `sudo ldconfig` after installing / updating from source.
+
 In any case, it is recommended to only keep one version of the dock installed. Versions compiled from source should be uninstallable by running `sudo make uninstall` from the build directory.
 
 ### The dock disappeared
@@ -114,6 +115,10 @@ If you use the "Set custom icon" setting for an app (or the "Image's name or pat
  - Apps installed from source might put their icons under `/usr/local/share/icons/hicolor/`, again under `scalable/apps` or one of the other subfolders.
  - Apps installed without administrator rights (e.g. Wine apps) could put their icons in your home directory, under `~/.local/share/icons/hicolor`
  - Snap apps will put their icon under `/snap/[appname]/current/meta/gui` (where `[appname]` is the name of the app)
+
+### Icons for some apps display as a transparent or black rectangle
+
+A separate issue that specifically affected very old X11 apps that supply their icon as a black-and-white pixmap could cause icons to be missing, or be completely black. This is fixed in the latest development version ([#307](https://github.com/Cairo-Dock/cairo-dock-core/pull/307))
 
 ### Unrelated apps are grouped together
 
@@ -188,7 +193,7 @@ dbus-update-activation-environment --systemd WAYLAND_DISPLAY DISPLAY XAUTHORITY
 After this, try again; if this fixes the problem, you need to configure the command to run automatically after login, i.e. add it to your desktop environment's autostart configuration. E.g.
  - Wayfire: https://github.com/WayfireWM/wayfire/wiki/Tips-&-Tricks#gtk3-applications-slow-startup-or-desktop-files-not-opening
  - Sway: https://github.com/swaywm/sway/wiki#systemd-and-dbus-activation-environments
- - Labwc: should be setup automatically, but you can use edit its [autostart](https://github.com/labwc/labwc/blob/master/docs/autostart) configuration. See also https://labwc.github.io/getting-started.html
+ - Labwc: should be setup automatically, but you can also edit its [autostart](https://github.com/labwc/labwc/blob/master/docs/autostart) configuration. See also https://labwc.github.io/getting-started.html
 
 To help diagnosing this problem and as a possible workaround, Cairo-Dock now supports the following command-line arguments:
  - `--disable-systemd` Will not use systemd to launch apps (they will be started as a child process of Cairo-Dock). Note that this can result in accounting the resource use of any app launched to Cairo-Dock itself (see e.g. https://github.com/Cairo-Dock/cairo-dock-core/issues/51).
@@ -211,7 +216,7 @@ See also [here](https://github.com/Cairo-Dock/cairo-dock-core/issues/218) -- run
 
 ### Thumbnails for minimized icons do not display properly
 
-This feature is only supported on X11. However, even on X11, it can happen that the thumbnail for some apps displays as a black rectangle. This issue was fixed in the latest development version (>=3.6.101), but only if the dock is running in OpenGL mode.
+This feature is only supported on X11. However, even on X11, it can happen that the thumbnail for some apps displays as a black rectangle. Fixes for this issue has been made in the latest development versions (3.6.101, 3.6.105; see also [#272](https://github.com/Cairo-Dock/cairo-dock-core/pull/272) and [#307](https://github.com/Cairo-Dock/cairo-dock-core/pull/307)). If it still does not work, please open a new issue.
 
 ### Desktop session cannot start or unavailable
 
