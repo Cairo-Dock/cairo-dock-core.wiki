@@ -37,7 +37,7 @@ optional, for some plugins: valac python3
 
 Libraries for the core:
 ```
-required: gtk+-3.0 glib-2.0 gthread-2.0 cairo librsvg-2.0 libarchive libxml-2.0 xrender gl glu egl libcurl xtst xcomposite xrandr
+required: gtk+-3.0 glib-2.0 gthread-2.0 cairo librsvg-2.0 libarchive libxml-2.0 xrender gl glu egl libcurl xtst xcomposite xrandr libsecret
 optional, for Wayland support: libwayland-dev json-c gtk-layer-shell libevdev
 ```
 
@@ -46,13 +46,13 @@ Libraries for the plugins:
 Required: cairo librsvg-2.0 libxml-2.0 glib-2.0
 Highly Recommended: libalsa libetpan libgnome-menu3 gio-2.0 libxklavier xrandr x11 xxf86vm
 gvfs upower-glib zeitgeist-1.0 libexif vte(-2.90) lm_sensors curl wget dbusmenu-glib(-0.4) dbusmenu-gtk(3)(-0.4)
-Suggested: ayatana-indicator3 libayatana-ido3 libical libpulse webkitgtk-3.0 ayatana-indicator-messages ayatana-indicator-sound
+Suggested: ayatana-indicator3 libayatana-ido3 libical libpulse webkitgtk-3.0 ayatana-indicator-messages ayatana-indicator-sound python3-gi valac
 Optional: fftw3
 ```
 
 Dependencies for the desktop session:
 ```
-Required: gnome-session gnome-settings-daemon gnome-flashback
+Required: gnome-session (up to version 49) gnome-settings-daemon gnome-flashback
 Required (either one): compiz metacity
 Suggested: ayatana-indicators
 ```
@@ -61,17 +61,17 @@ Additional dependency if running on X11: `xwininfo`
 
 On recent Debian / Ubuntu, these can be installed with the following command:
 ```
-sudo apt install cmake make pkg-config gcc gettext build-essential libglib2.0-dev libcairo2-dev librsvg2-dev libxml2-dev libxrender-dev libglu1-mesa-dev libpango1.0-dev libxxf86vm-dev libxtst-dev libxrandr-dev libx11-dev x11-utils libcurl4-gnutls-dev libgtk-3-dev libdbusmenu-gtk3-dev libarchive-dev libasound2-dev libgnome-menu-3-dev libetpan-dev libxklavier-dev libwebkit-dev libexif-dev libvte-2.90-dev libzeitgeist-dev libayatana-ido3-dev libayatana-indicator3-dev libsensors4-dev libupower-glib-dev wget curl extra-cmake-modules libwayland-bin libwayland-dev libegl-dev wayland-protocols valac python3 libgtk-layer-shell-dev libjson-c-dev libevdev-dev
+sudo apt install cmake make pkg-config gcc gettext build-essential libglib2.0-dev libcairo2-dev librsvg2-dev libxml2-dev libxrender-dev libglu1-mesa-dev libpango1.0-dev libsecret-1-dev libxxf86vm-dev libxtst-dev libxrandr-dev libx11-dev x11-utils libcurl4-gnutls-dev libgtk-3-dev libdbusmenu-gtk3-dev libarchive-dev libasound2-dev libgnome-menu-3-dev libetpan-dev libxklavier-dev libexif-dev libvte-2.90-dev libzeitgeist-dev libayatana-ido3-dev libayatana-indicator3-dev libsensors4-dev libupower-glib-dev wget curl extra-cmake-modules libwayland-bin libwayland-dev libegl-dev wayland-protocols valac python3 python3-gi libgtk-layer-shell-dev libjson-c-dev libevdev-dev
 ```
 
-On OpenSUSE (Tumbleweed), you need the following packages:
+On OpenSUSE (Tumbleweed), you need the following packages (TODO: need to add `libsecret` and `python3-gi` dependencies!):
 ```
-cmake gettext-tools pkg-config extra-cmake-modules glib2-devel cairo-devel librsvg-devel dbus-1-devel dbus-1-glib-devel libxml2-devel Mesa-libGL-devel Mesa-libGLU-devel libcurl-devel gtk3-devel libX11-devel libXtst-devel libXcomposite-devel libXrandr-devel libXrender-devel libXinerama-devel wayland-devel wayland-protocols-devel Mesa-libEGL-devel libwayland-egl-devel gtk-layer-shell-devel libjson-c-devel dbus-1-glib-devel Mesa-libGLU-devel libcurl-devel libevdev libarchive-devel
+cmake gettext-tools pkg-config extra-cmake-modules glib2-devel cairo-devel librsvg-devel dbus-1-devel libxml2-devel Mesa-libGL-devel Mesa-libGLU-devel libcurl-devel gtk3-devel libX11-devel libXtst-devel libXcomposite-devel libXrandr-devel libXrender-devel libXinerama-devel wayland-devel wayland-protocols-devel Mesa-libEGL-devel libwayland-egl-devel gtk-layer-shell-devel libjson-c-devel Mesa-libGLU-devel libcurl-devel libevdev libarchive-devel
 ```
 
-On Solus Linux, you can install dependencies with the following command:
+On Solus Linux, you can install dependencies with the following command (TODO: need to add `libsecret`, `evdev` and `python3-gi` dependencies!):
 ```
-sudo eopkg install system.devel libcairo-devel librsvg-devel libxml2-devel glib2-devel dbus-glib-devel alsa-lib-devel libetpan-devel libxklavier-devel libxrandr-devel libxxf86vm-devel upower-devel libexif-devel libvte-devel lm_sensors-devel libglu-devel curl-devel libgtk-layer-shell-devel extra-cmake-modules hyprwayland-scanner wayland-utils libical-devel zeitgeist-devel json-c-devel libdbusmenu-devel libayatana-indicator-devel libgnome-menus-devel libvala-devel pulseaudio-devel vala cyrus-sasl-devel
+sudo eopkg install system.devel libcairo-devel librsvg-devel libxml2-devel glib2-devel alsa-lib-devel libetpan-devel libxklavier-devel libxrandr-devel libxxf86vm-devel upower-devel libexif-devel libvte-devel lm_sensors-devel libglu-devel curl-devel libgtk-layer-shell-devel extra-cmake-modules hyprwayland-scanner wayland-utils libical-devel zeitgeist-devel json-c-devel libdbusmenu-devel libayatana-indicator-devel libgnome-menus-devel libvala-devel pulseaudio-devel vala cyrus-sasl-devel
 ```
 
 
