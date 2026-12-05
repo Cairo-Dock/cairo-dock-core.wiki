@@ -34,7 +34,7 @@ Plugins provide most of the functionality of the dock (see below for more detail
 
 Plugins can be divided by their importance roughly into the following categories (note: names are the directory names in the [plug-ins repository](https://github.com/Cairo-Dock/cairo-dock-plug-ins)):
  - Essential -- these are required to get a functioning dock as they provide some core functionality: `Animated-icons, desklet-rendering, dialog-rendering, dock-rendering, drop-indicator`
- - Main plugins -- these provide some functionality that is typically required for a complete desktop session: `clock, Folders, GMenu, gnome-integration, gvfs-integration, Indicator-applet, Indicator-applet3, Indicator-Generic, kde-integration, keyboard-indicator, logout, quick-browser, shortcuts, Status-Notifier, switcher, systray, xfce-integration`. Note: `systray` only works on X11; the `*-integration` applets are also useful beyond their desktop environments and will auto-detect the features available, so it is recommended to always install them (and they do not need to depend on the respective desktop environment being installed).
+ - Main plugins -- these provide some functionality that is typically required for a complete desktop session: `clock, Folders, GMenu, de_integration, Indicator-applet, Indicator-applet3, Indicator-Generic, keyboard-indicator, logout, quick-browser, shortcuts, Status-Notifier, switcher, systray`. Note: `systray` only works on X11. In earlier releases (before 3.7.0), instead of the combined `de_integration` plugin, separate plugins were provided for supported desktop environments: `gnome-integration, gvfs-integration, kde-integration, xfce-integration`; generally, it is recommended to always install all `*-integration` plugins as they auto-detect the available features and provide useful functions beyond the respective desktop environments.
  - Visuals -- these improve the appearance of the dock, but are not essential: `icon-effect, illusion, Impulse, motion-blur, Sound-Effects`
  - Additional utilities -- these allow more comfortable usage of the dock or better desktop integration, but are less essential IMO: `alsaMixer, Cairo-Penguin, Clipper, Composite-Manager, Dbus, Disks, dustbin, netspeed, Network-Monitor, powermanager, Recent-Events, Remote-Control, Screenshot, showDesktop, show-mouse, slider, stack, System-Monitor, terminal, Toons, wifi, Xgamma`. Note: the DBus plugin allows controlling some aspects of the dock externally, and is also required for external applets (those from the [extra plugins repository](https://github.com/Cairo-Dock/cairo-dock-plug-ins-extras) and also for running Cairo-Dock as a systemd service).
  - External services -- these plugins provide integration with other apps or online services: `dnd2share, Messaging-Menu, musicPlayer, RSSreader, tomboy, weather, weblets`
@@ -54,8 +54,8 @@ This repository contains additional plugins that were written in some other prog
 
 ## Versioning
 
-Cairo-Dock uses a variation on semantic versioning where typically minor versions correspond to releases. New versions are released in our Github repositories. Typically a new release will include a Github release for both the core and plug-ins repository:
-https://github.com/Cairo-Dock/cairo-dock-core/releases
+Cairo-Dock uses a variation on semantic versioning where typically minor versions correspond to releases. New versions are released in our Github repositories. Typically a new release will include a Github release for both the core and plug-ins repository:<br>
+https://github.com/Cairo-Dock/cairo-dock-core/releases<br>
 https://github.com/Cairo-Dock/cairo-dock-plug-ins/releases
 
 A version number will have three components:
@@ -67,10 +67,8 @@ X.Y.Z
  - `0 <= Z < 90` are stable releases. Versions with `Z > 0` are intended to fix bugs found after a release without adding significant new functionality. It is advised to always update to the latest micro version as soon as possible. Stable releases (including bugfix releases that increment the micro version) are marked by git tags. Also, stable releases are maintained in a separate git branch; currently, the `3.6` branch corresponds to the latest release. This branch also contains bugfixes that have been backported, but may not have been incorporated to a micro release yet.
  - `90 <= Z` are development versions and typically include new features and potentially new bugs. If you package these, please indicate their beta / experimental status.
 
-Before version `3.5.99`, there was a strict requirement that the exact version of the core and plug-ins package should match (and plugins should be compiled with the same version of core that they will be run); i.e. you need to package and release core and plugins together.
-
-Since version `3.5.99`, there is a separate ABI version that is defined when compiling plugins, with the goal of broader compatibility. Currently, this means that an increase in the release candidate verion (e.g. from `3.5.99.rc5` to `3.5.99.rc6` requires recompiling the plugins). The following is planned from version `3.6.0.` onward:
- - Stable releases with the same minor version maintain ABI compatibility (so no need to recompile plugins if the micro version is incremented)
+Before version `3.5.99`, there was a strict requirement that the exact version of the core and plug-ins package should match (and plugins should be compiled with the same version of core that they will be run); i.e. you need to package and release core and plugins together. Since version `3.5.99`, there is a separate ABI version that is defined when compiling plugins and the following scheme is used:
+ - Stable releases with the same minor version maintain ABI compatibility (so no need to recompile plugins if the micro version is incremented, e.g. from 3.6.1 to 3.6.2)
  - For development versions, ABI compatibility is only maintained for the same micro version.
 
 
@@ -80,7 +78,7 @@ See the [Compilation](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Compili
 
 Note that typically you would want to ensure that all optional dependencies are present when compiling. Several features are "optional" in the sense that they will be automatically disabled by CMake if the required dependencies are not available. This can result in important functions missing (e.g. if `gtk-layer-shell` is not available at compilation, it will be disabled and the dock will be unusable on Wayland). It is recommended to look at the package build logs and check the summary that CMake prints after configuring the build. Ideally, all features should report as enabled.
 
-Note that the desktop session and the systemd unit file need to be explicitly enabled with the respective options (`enable-desktop-manager` and `enable-systemd-service`, see also [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Compiling-from-source#compiling-the-core)). If you are targeting a system with gnome-session version 49 or above, you need to use a recent development version (3.6.91 or newer) and you may also need to give the `gnome-session-use-systemd` option if gnome-session is not actually installed on the machine running the compilation.
+Note that the desktop session and the systemd unit file need to be explicitly enabled with the respective options (`enable-desktop-manager` and `enable-systemd-service`, see also [here](https://github.com/Cairo-Dock/cairo-dock-core/wiki/Compiling-from-source#compiling-the-core)). If you are targeting a system with gnome-session version 49, you need to use a recent development version (3.6.91 or newer) and you may also need to give the `gnome-session-use-systemd` option if gnome-session is not actually installed on the machine running the compilation.
 
 
 
